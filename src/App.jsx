@@ -336,16 +336,12 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">Lewati ke konten utama</a>
       <header className="waybar">
-        <a className="waybar-brand" href="#profil" aria-label="Kembali ke profil Erlan">
-          <span>Erlan</span>
-        </a>
         <nav className="workspace-nav" aria-label="Navigasi bagian portofolio">
           <a href="#pengalaman">Pengalaman</a>
           <a href="#tech-stack">Tech stack</a>
           <a href="#projek">Projek</a>
           <a href="#contact">Contact me</a>
         </nav>
-        <span className="waybar-location"><MapPin size={14} aria-hidden="true" /> Salatiga</span>
       </header>
       <main id="main" className="page-shell">
         <section id="profil" className="profile-section" aria-labelledby="profile-name">
