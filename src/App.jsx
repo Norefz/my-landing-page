@@ -230,17 +230,20 @@ function CareerSection() {
         </div>
       ) : (
         <div id="education-panel" className="career-panel career-education-list" role="tabpanel" aria-labelledby="education-tab" tabIndex={0}>
-          {education.map((item) => (
+          {education.map((item, index) => (
             <article className="career-entry" key={item.institution}>
-              <div className="career-logo-frame">
-                <img
-                  className={`career-logo-image ${item.logoClass ?? ''}`}
-                  src={item.logo}
-                  alt={`Logo ${item.institution}`}
-                  width="64"
-                  height="64"
-                  loading="lazy"
-                />
+              <div className="career-logo-column">
+                <div className="career-logo-frame">
+                  <img
+                    className={`career-logo-image ${item.logoClass ?? ''}`}
+                    src={item.logo}
+                    alt={`Logo ${item.institution}`}
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                  />
+                </div>
+                {index < education.length - 1 && <span className="career-entry-connector" aria-hidden="true" />}
               </div>
               <div className="career-entry-copy">
                 <div className="career-entry-heading">
