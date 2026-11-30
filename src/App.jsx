@@ -72,9 +72,15 @@ function Section({ id, title, children, className = '', action = null }) {
   return (
     <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
       <div className="section-windowbar" aria-hidden="true">
-        <span className="window-led" />
-        <code>~/portfolio/{id}</code>
-        <span className="window-bar-state">open</span>
+        <div className="section-terminal-location">
+          <span className="pacman-mark" />
+          <code>~/portfolio/{id}</code>
+        </div>
+        <div className="window-controls">
+          <span className="window-control window-control-close" />
+          <span className="window-control window-control-minimize" />
+          <span className="window-control window-control-expand" />
+        </div>
       </div>
       <div className="section-body">
         <div className="section-heading">
