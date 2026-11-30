@@ -108,7 +108,7 @@ function HeroTerminal() {
   return (
     <aside className="hero-terminal" aria-label="Erlan’s profile summary">
       <div className="terminal-windowbar">
-        <PacmanMark />
+        <span className="window-led" aria-hidden="true" />
         <code>~/portfolio/overview</code>
         <WindowControls />
       </div>
