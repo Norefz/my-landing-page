@@ -1,0 +1,406 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  Check,
+  Code2,
+  ExternalLink,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  X,
+} from 'lucide-react';
+import { education, experience, profile, projects, technologies } from './data.js';
+
+const iconForProfileLink = {
+  github: Github,
+  linkedin: Linkedin,
+  email: Mail,
+};
+
+function Dialog({ open, titleId, onClose, initialFocusRef, className = '', children }) {
+  const dialogRef = useRef(null);
+  const returnFocusRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return undefined;
+
+    returnFocusRef.current = document.activeElement;
+    dialog.showModal();
+    initialFocusRef?.current?.focus({ preventScroll: true });
+
+    return () => {
+      if (dialog.open) dialog.close();
+      const previousTarget = returnFocusRef.current;
+      requestAnimationFrame(() => previousTarget?.focus?.({ preventScroll: true }));
+    };
+  }, [open, initialFocusRef]);
+
+  function handleCancel(event) {
+    event.preventDefault();
+    onClose();
+  }
+
+  function handleBackdropClick(event) {
+    if (event.target === dialogRef.current) onClose();
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className={`modal ${className}`}
+      aria-labelledby={titleId}
+      onCancel={handleCancel}
+      onClick={handleBackdropClick}
+    >
+      {children}
+    </dialog>
+  );
+}
+
+function Section({ id, title, children, className = '' }) {
+  return (
+    <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="section-title">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function ProjectCard({ project }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <article className="project-row">
+      <div className="project-visual">
+        {project.image && !imageFailed ? (
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            width="640"
+            height="420"
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div className="image-pending" role="img" aria-label={`${project.imageAlt}. Aset belum tersedia.`}>
+            <Code2 size={26} aria-hidden="true" />
+            <span>Screenshot segera ditambahkan</span>
+          </div>
+        )}
+      </div>
+      <div className="project-copy">
+        <div className="project-heading-row">
+          <h3>{project.name}</h3>
+          <a
+            className="icon-link project-repo"
+            href={project.repository}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Buka repositori ${project.name}`}
+            title={`Buka repositori ${project.name}`}
+          >
+            <Github size={19} aria-hidden="true" />
+          </a>
+        </div>
+        <p className="project-description">{project.description}</p>
+        <p className="contribution"><strong>Kontribusi saya:</strong> {project.contribution}</p>
+        {project.contributions && (
+          <ul className="contribution-list">
+            {project.contributions.map(([service, detail]) => (
+              <li key={service}>
+                <strong>{service}</strong><span> — {detail}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <ul className="project-stack" aria-label={`Teknologi ${project.name}`}>
+          {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+        </ul>
+        {project.liveUrl && (
+          <a className="text-link project-live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            Open <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function GithubActivity() {
+  const [activity, setActivity] = useState({ state: 'loading', data: null });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/github-activity', { signal: controller.signal })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok || data.status !== 'ok') throw new Error(data.message || 'Request failed');
+        setActivity({ state: 'ready', data });
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') setActivity({ state: 'error', data: null });
+      });
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <Section id="aktivitas-github" title="Aktivitas GitHub">
+      <p className="section-intro">Commit saya dalam 90 hari terakhir di Ritely POS dan Planet Fitness.</p>
+      {activity.state === 'loading' && <p className="activity-state" role="status">Memuat aktivitas GitHub…</p>}
+      {activity.state === 'error' && (
+        <p className="activity-state" role="status">
+          Aktivitas belum dapat dimuat. <ExternalProfileLink />
+        </p>
+      )}
+      {activity.state === 'ready' && (
+        <>
+          <p className="commit-total">
+            <span className="commit-number">{activity.data.total}</span>
+            <span>commit pada default branch</span>
+          </p>
+          {activity.data.latest.length > 0 ? (
+            <ul className="commit-list">
+              {activity.data.latest.map((commit) => (
+                <li key={`${commit.repo}-${commit.sha}`}>
+                  <a href={commit.url} target="_blank" rel="noopener noreferrer">
+                    <span className="commit-message">{commit.message}</span>
+                    <span className="commit-meta">
+                      <span>{commit.repo}</span>
+                      <time dateTime={commit.date}>{formatDate(commit.date)}</time>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="activity-state">Belum ada commit yang cocok pada periode ini. <ExternalProfileLink /></p>
+          )}
+        </>
+      )}
+    </Section>
+  );
+}
+
+function ExternalProfileLink() {
+  return <a className="text-link" href="https://github.com/Norefz" target="_blank" rel="noopener noreferrer">Lihat profil GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>;
+}
+
+function formatDate(date) {
+  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
+}
+
+function ContactDialog({ open, onClose }) {
+  const closeRef = useRef(null);
+  const [isSending, setIsSending] = useState(false);
+  const [notice, setNotice] = useState({ type: '', text: '' });
+
+  async function submitMessage(event) {
+    event.preventDefault();
+    if (isSending) return;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setIsSending(true);
+    setNotice({ type: '', text: '' });
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          message: formData.get('message'),
+          website: formData.get('website'),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== 'ok') throw new Error(result.message || 'Pesan belum berhasil dikirim.');
+      setNotice({ type: 'success', text: 'Pesan berhasil dikirim. Terima kasih sudah menghubungi saya.' });
+      form.reset();
+    } catch (error) {
+      setNotice({ type: 'error', text: error.message || 'Pesan belum berhasil dikirim. Coba lagi.' });
+    } finally {
+      setIsSending(false);
+    }
+  }
+
+  return (
+    <Dialog open={open} titleId="contact-dialog-title" onClose={onClose} initialFocusRef={closeRef} className="contact-modal">
+      <div className="modal-header">
+        <div>
+          <p className="modal-kicker">Contact Me</p>
+          <h2 id="contact-dialog-title">Kirim pesan</h2>
+        </div>
+        <button ref={closeRef} type="button" className="icon-button" onClick={onClose} aria-label="Tutup formulir kontak">
+          <X size={20} aria-hidden="true" />
+        </button>
+      </div>
+      <form className="contact-form" onSubmit={submitMessage}>
+        <label htmlFor="contact-name">Nama</label>
+        <input id="contact-name" name="name" type="text" autoComplete="name" maxLength="100" required />
+
+        <label htmlFor="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" autoComplete="email" spellCheck="false" maxLength="254" required />
+
+        <label htmlFor="contact-message">Pesan</label>
+        <textarea id="contact-message" name="message" rows="5" maxLength="5000" required />
+
+        <label className="honeypot" aria-hidden="true" htmlFor="contact-website">Website</label>
+        <input className="honeypot" id="contact-website" name="website" type="text" tabIndex="-1" autoComplete="off" />
+
+        {notice.text && (
+          <p className={`form-notice ${notice.type}`} role="status" aria-live="polite">
+            {notice.type === 'success' && <Check size={16} aria-hidden="true" />}
+            {notice.text}
+          </p>
+        )}
+        <button className="button button-primary send-button" type="submit" disabled={isSending}>
+          {isSending ? 'Mengirim…' : 'Kirim'}
+        </button>
+      </form>
+      <p className="email-fallback">Atau email <a href="mailto:erlanggapratama.dev@gmail.com">erlanggapratama.dev@gmail.com</a></p>
+    </Dialog>
+  );
+}
+
+function CvDialog({ open, onClose }) {
+  const closeRef = useRef(null);
+  return (
+    <Dialog open={open} titleId="cv-dialog-title" onClose={onClose} initialFocusRef={closeRef} className="cv-modal">
+      <div className="cv-toolbar">
+        <div className="cv-title">
+          <button ref={closeRef} type="button" className="icon-button" onClick={onClose} aria-label="Tutup pratinjau CV">
+            <X size={20} aria-hidden="true" />
+          </button>
+          <h2 id="cv-dialog-title">Pratinjau CV</h2>
+        </div>
+        <div className="cv-actions">
+          <a className="button button-secondary" href={profile.cvPath} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={15} aria-hidden="true" /><span>Buka di tab baru</span>
+          </a>
+          <a className="button button-primary" href={profile.cvPath} download="CV-Erlangga-Bintang-Pratama.pdf">
+            <ArrowDownToLine size={15} aria-hidden="true" /><span>Unduh CV</span>
+          </a>
+        </div>
+      </div>
+      <div className="cv-preview">
+        <img
+          src={profile.cvImagePath}
+          alt="Pratinjau satu halaman CV Erlangga Bintang Pratama"
+          width="1055"
+          height="1491"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </Dialog>
+  );
+}
+
+export default function App() {
+  const [cvOpen, setCvOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">Lewati ke konten utama</a>
+      <main id="main" className="page-shell">
+        <section className="profile-section" aria-labelledby="profile-name">
+          <div className="profile-mark" aria-hidden="true">EB</div>
+          <div className="profile-content">
+            <h1 id="profile-name">{profile.name}</h1>
+            <p className="profile-role">{profile.title} <span aria-hidden="true">·</span> {profile.location}</p>
+            <p className="profile-intro">{profile.introduction}</p>
+            <div className="profile-actions">
+              <button type="button" className="button button-primary cv-open" onClick={() => setCvOpen(true)}>
+                <FileText size={16} aria-hidden="true" /> Lihat CV
+              </button>
+              {profile.links.map((link) => {
+                const Icon = iconForProfileLink[link.kind];
+                return (
+                  <a
+                    className="profile-link"
+                    key={link.kind}
+                    href={link.href}
+                    {...(link.kind !== 'email' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <Icon size={16} aria-hidden="true" /> {link.label}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <Section id="pengalaman" title="Pengalaman">
+          <article className="experience-entry">
+            <div className="experience-heading">
+              <h3>{experience.company}</h3>
+              <p className="experience-period"><CalendarDays size={14} aria-hidden="true" />{experience.period}</p>
+            </div>
+            <p className="experience-role"><BriefcaseBusiness size={15} aria-hidden="true" />{experience.role}</p>
+            <p className="experience-description">{experience.description}</p>
+          </article>
+        </Section>
+
+        <Section id="tech-stack" title="Tech Stack">
+          <ul className="tech-grid">
+            {technologies.map(({ name, Icon }) => (
+              <li key={name} className="tech-item">
+                <Icon className="tech-icon" aria-hidden="true" />
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="projek" title="Projek" className="projects-section">
+          <div className="project-list">
+            {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+          </div>
+        </Section>
+
+        <Section id="pendidikan" title="Pendidikan">
+          <div className="education-list">
+            {education.map((item) => (
+              <article className="education-entry" key={item.institution}>
+                <div className="education-heading">
+                  <h3>{item.institution}</h3>
+                  <p>{item.period}</p>
+                </div>
+                <p>{item.program}</p>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <GithubActivity />
+
+        <Section id="contact" title="Contact Me" className="contact-section">
+          <div className="contact-row">
+            <div>
+              <p>Ingin membahas kesempatan magang atau salah satu projek saya?</p>
+              <a className="contact-email" href="mailto:erlanggapratama.dev@gmail.com">erlanggapratama.dev@gmail.com</a>
+            </div>
+            <button className="button button-primary" type="button" onClick={() => setContactOpen(true)}>
+              <Mail size={16} aria-hidden="true" /> Kirim pesan
+            </button>
+          </div>
+        </Section>
+
+        <footer className="page-footer">
+          <span>Erlangga Bintang Pratama</span>
+          <span><MapPin size={13} aria-hidden="true" /> Salatiga</span>
+        </footer>
+      </main>
+      <CvDialog open={cvOpen} onClose={() => setCvOpen(false)} />
+      <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
+    </>
+  );
+}
