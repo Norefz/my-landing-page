@@ -87,7 +87,7 @@ function HeroTerminal() {
         <code>~/portfolio/overview</code>
         <span className="terminal-state"><span aria-hidden="true" />active</span>
       </div>
-      <pre className="terminal-output"><code><span className="prompt">$</span> whoami{'\n'}<strong>Erlangga Bintang Pratama</strong>{'\n\n'}<span className="prompt">$</span> role{'\n'}Software Engineer{'\n\n'}<span className="prompt">$</span> location{'\n'}Salatiga, Indonesia{'\n\n'}<span className="prompt">$</span> focus{'\n'}Backend · payment integration</code></pre>
+      <pre className="terminal-output"><code><span className="prompt">$</span> whoami{'\n'}<strong>Erlangga Bintang Pratama</strong>{'\n\n'}<span className="prompt">$</span> role{'\n'}Software Engineer{'\n\n'}<span className="prompt">$</span> location{'\n'}Salatiga, Indonesia</code></pre>
     </aside>
   );
 }
@@ -337,7 +337,7 @@ export default function App() {
       <a className="skip-link" href="#main">Lewati ke konten utama</a>
       <header className="waybar">
         <a className="waybar-brand" href="#profil" aria-label="Kembali ke profil Erlan">
-          <span className="brand-mark">EB</span><span>Erlan</span>
+          <span>Erlan</span>
         </a>
         <nav className="workspace-nav" aria-label="Navigasi bagian portofolio">
           <a href="#pengalaman">Pengalaman</a>
