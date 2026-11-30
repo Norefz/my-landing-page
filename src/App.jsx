@@ -24,6 +24,9 @@ const iconForProfileLink = {
   linkedin: Linkedin,
   email: Mail,
 };
+const technologyByName = Object.fromEntries(
+  technologies.map(({ name, Icon, color }) => [name, { Icon, color }]),
+);
 
 function Dialog({ open, titleId, onClose, initialFocusRef, className = '', children }) {
   const dialogRef = useRef(null);
@@ -66,7 +69,7 @@ function Dialog({ open, titleId, onClose, initialFocusRef, className = '', child
   );
 }
 
-function Section({ id, title, children, className = '' }) {
+function Section({ id, title, children, className = '', action = null }) {
   return (
     <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
       <div className="section-windowbar" aria-hidden="true">
@@ -75,7 +78,10 @@ function Section({ id, title, children, className = '' }) {
         <span className="window-bar-state">open</span>
       </div>
       <div className="section-body">
-        <h2 id={`${id}-title`} className="section-title">{title}</h2>
+        <div className="section-heading">
+          <h2 id={`${id}-title`} className="section-title">{title}</h2>
+          {action}
+        </div>
         {children}
       </div>
     </section>
@@ -138,7 +144,16 @@ function ProjectCard({ project }) {
             </ul>
           )}
           <ul className="project-stack" aria-label={`Teknologi ${project.name}`}>
-            {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+            {project.stack.map((technology) => {
+              const stackTechnology = technologyByName[technology];
+              const StackIcon = stackTechnology?.Icon ?? Code2;
+              return (
+                <li key={technology}>
+                  <StackIcon style={{ color: stackTechnology?.color ?? '#b8c0cc' }} aria-hidden="true" />
+                  <span>{technology}</span>
+                </li>
+              );
+            })}
           </ul>
           <div className="project-actions">
             {project.liveUrl && (
@@ -399,13 +414,13 @@ export default function App() {
           </ul>
         </Section>
 
-        <Section id="projek" title="Projek" className="projects-section">
-          <div id="project-list" className="project-list">
-            {visibleProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
-          </div>
-          {projects.length > 4 && (
+        <Section
+          id="projek"
+          title="Projek"
+          className="projects-section"
+          action={projects.length > 4 && (
             <button
-              className="button button-secondary project-more"
+              className="project-more"
               type="button"
               aria-expanded={showAllProjects}
               aria-controls="project-list"
@@ -415,6 +430,10 @@ export default function App() {
               {showAllProjects ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
             </button>
           )}
+        >
+          <div id="project-list" className="project-list">
+            {visibleProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
+          </div>
         </Section>
 
         <Section id="pendidikan" title="Pendidikan">
