@@ -66,9 +66,29 @@ function Dialog({ open, titleId, onClose, initialFocusRef, className = '', child
 function Section({ id, title, children, className = '' }) {
   return (
     <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="section-title">{title}</h2>
-      {children}
+      <div className="section-windowbar" aria-hidden="true">
+        <span className="window-led" />
+        <code>~/portfolio/{id}</code>
+        <span className="window-bar-state">open</span>
+      </div>
+      <div className="section-body">
+        <h2 id={`${id}-title`} className="section-title">{title}</h2>
+        {children}
+      </div>
     </section>
+  );
+}
+
+function HeroTerminal() {
+  return (
+    <aside className="hero-terminal" aria-label="Ringkasan profil Erlan">
+      <div className="terminal-windowbar">
+        <span className="window-led" aria-hidden="true" />
+        <code>~/portfolio/overview</code>
+        <span className="terminal-state"><span aria-hidden="true" />active</span>
+      </div>
+      <pre className="terminal-output"><code><span className="prompt">$</span> whoami{'\n'}<strong>Erlangga Bintang Pratama</strong>{'\n\n'}<span className="prompt">$</span> role{'\n'}Software Engineer{'\n\n'}<span className="prompt">$</span> location{'\n'}Salatiga, Indonesia{'\n\n'}<span className="prompt">$</span> focus{'\n'}Backend · payment integration</code></pre>
+    </aside>
   );
 }
 
@@ -76,57 +96,63 @@ function ProjectCard({ project }) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <article className="project-row">
-      <div className="project-visual">
-        {project.image && !imageFailed ? (
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            width="640"
-            height="420"
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-          />
-        ) : (
-          <div className="image-pending" role="img" aria-label={`${project.imageAlt}. Aset belum tersedia.`}>
-            <Code2 size={26} aria-hidden="true" />
-            <span>Screenshot segera ditambahkan</span>
-          </div>
-        )}
-      </div>
-      <div className="project-copy">
-        <div className="project-heading-row">
-          <h3>{project.name}</h3>
-          <a
-            className="icon-link project-repo"
-            href={project.repository}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Buka repositori ${project.name}`}
-            title={`Buka repositori ${project.name}`}
-          >
-            <Github size={19} aria-hidden="true" />
-          </a>
+    <article className="project-window">
+      <div className="project-windowbar">
+        <div className="project-window-title">
+          <span className="window-led" aria-hidden="true" />
+          <code>~/projects/{project.windowLabel}</code>
         </div>
-        <p className="project-description">{project.description}</p>
-        <p className="contribution"><strong>Kontribusi saya:</strong> {project.contribution}</p>
-        {project.contributions && (
-          <ul className="contribution-list">
-            {project.contributions.map(([service, detail]) => (
-              <li key={service}>
-                <strong>{service}</strong><span> — {detail}</span>
-              </li>
-            ))}
+        <a
+          className="icon-link project-repo"
+          href={project.repository}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Buka repositori ${project.name}`}
+          title={`Buka repositori ${project.name}`}
+        >
+          <Github size={18} aria-hidden="true" />
+        </a>
+      </div>
+      <div className="project-row">
+        <div className="project-visual">
+          {project.image && !imageFailed ? (
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              width="640"
+              height="420"
+              loading="lazy"
+              onError={() => setImageFailed(true)}
+            />
+          ) : (
+            <div className="image-pending" role="img" aria-label={`${project.imageAlt}. Aset belum tersedia.`}>
+              <Code2 size={28} aria-hidden="true" />
+              <span>Screenshot belum tersedia</span>
+            </div>
+          )}
+        </div>
+        <div className="project-copy">
+          <div className="project-heading-row"><h3>{project.name}</h3></div>
+          <p className="project-description">{project.description}</p>
+          <p className="contribution"><strong>Kontribusi saya</strong><span>{project.contribution}</span></p>
+          {project.contributions && (
+            <ul className="contribution-list">
+              {project.contributions.map(([service, detail]) => (
+                <li key={service}>
+                  <strong>{service}</strong><span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul className="project-stack" aria-label={`Teknologi ${project.name}`}>
+            {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
           </ul>
-        )}
-        <ul className="project-stack" aria-label={`Teknologi ${project.name}`}>
-          {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
-        </ul>
-        {project.liveUrl && (
-          <a className="text-link project-live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-            Open <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        )}
+          {project.liveUrl && (
+            <a className="text-link project-live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              Open <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -234,7 +260,6 @@ function ContactDialog({ open, onClose }) {
     <Dialog open={open} titleId="contact-dialog-title" onClose={onClose} initialFocusRef={closeRef} className="contact-modal">
       <div className="modal-header">
         <div>
-          <p className="modal-kicker">Contact Me</p>
           <h2 id="contact-dialog-title">Kirim pesan</h2>
         </div>
         <button ref={closeRef} type="button" className="icon-button" onClick={onClose} aria-label="Tutup formulir kontak">
@@ -310,9 +335,20 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Lewati ke konten utama</a>
+      <header className="waybar">
+        <a className="waybar-brand" href="#profil" aria-label="Kembali ke profil Erlan">
+          <span className="brand-mark">EB</span><span>Erlan</span>
+        </a>
+        <nav className="workspace-nav" aria-label="Navigasi bagian portofolio">
+          <a href="#pengalaman">Pengalaman</a>
+          <a href="#tech-stack">Tech stack</a>
+          <a href="#projek">Projek</a>
+          <a href="#contact">Contact me</a>
+        </nav>
+        <span className="waybar-location"><MapPin size={14} aria-hidden="true" /> Salatiga</span>
+      </header>
       <main id="main" className="page-shell">
-        <section className="profile-section" aria-labelledby="profile-name">
-          <div className="profile-mark" aria-hidden="true">EB</div>
+        <section id="profil" className="profile-section" aria-labelledby="profile-name">
           <div className="profile-content">
             <h1 id="profile-name">{profile.name}</h1>
             <p className="profile-role">{profile.title} <span aria-hidden="true">·</span> {profile.location}</p>
@@ -336,6 +372,7 @@ export default function App() {
               })}
             </div>
           </div>
+          <HeroTerminal />
         </section>
 
         <Section id="pengalaman" title="Pengalaman">

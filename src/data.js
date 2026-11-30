@@ -59,6 +59,7 @@ export const technologies = [
 export const projects = [
   {
     name: 'Ritely POS',
+    windowLabel: 'ritely-pos',
     description:
       'Aplikasi kasir retail untuk mencatat transaksi penjualan, mengelola shift kasir, dan mencocokkan catatan stok dengan jumlah barang fisik.',
     contribution:
@@ -71,6 +72,7 @@ export const projects = [
   },
   {
     name: 'Planet Fitness',
+    windowLabel: 'planet-fitness',
     description:
       'Aplikasi kebugaran untuk mengelola langganan member dan pemesanan sesi bersama mentor.',
     contribution:
