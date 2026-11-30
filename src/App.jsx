@@ -108,7 +108,6 @@ function HeroTerminal() {
   return (
     <aside className="hero-terminal" aria-label="Erlan’s profile summary">
       <div className="terminal-windowbar">
-        <span className="window-led" aria-hidden="true" />
         <code>~/portfolio/overview</code>
         <WindowControls />
       </div>
@@ -459,8 +458,8 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to main content</a>
       <header className="waybar">
         <nav className="workspace-nav" aria-label="Portfolio section navigation">
+          <a href="#profile">Home</a>
           <a href="#experience-education">Experience</a>
-          <a href="#tech-stack">Tech Stack</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact Me</a>
         </nav>
