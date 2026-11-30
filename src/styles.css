@@ -123,12 +123,6 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .project-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 0.15rem 0.3rem 0.3rem; }
 .project-heading-row h3 { margin: 0; font-size: 1.12rem; font-weight: 680; }
 .project-description, .contribution { margin: 0.38rem 0 0; color: #d1d6df; font-size: 1rem; line-height: 1.55; }
-.contribution { display: block; margin-top: 0.62rem; }
-.contribution strong { color: var(--accent); font-weight: 620; }
-.contribution > strong { display: block; margin-bottom: 0.15rem; }
-.contribution-list { display: grid; gap: 0.35rem; margin: 0.62rem 0 0; padding: 0; list-style: none; color: #d1d6df; font-size: 0.9rem; line-height: 1.4; }
-.contribution-list li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: 0.4rem; padding: 0.42rem 0.55rem; border-radius: 0.45rem; background: #292f39; }
-.contribution-list strong { color: #f3f4f6; font-weight: 650; }
 .project-stack { display: flex; flex-wrap: wrap; gap: 0.38rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
 .project-stack li { display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.26rem 0.6rem; border-radius: 999px; background: #303844; color: #e0e5ed; font-size: 0.76rem; line-height: 1.35; }
 .project-stack svg { width: 0.9rem; height: 0.9rem; flex: 0 0 auto; }
@@ -222,8 +216,6 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
   .project-list { grid-template-columns: minmax(0, 1fr); }
   .project-row { gap: 0.8rem; padding: 0.7rem; }
   .project-copy { padding: 0 0.15rem 0.2rem; }
-  .contribution { grid-template-columns: 1fr; gap: 0.12rem; }
-  .contribution-list li { grid-template-columns: 7.4rem minmax(0, 1fr); }
   .education-list { grid-template-columns: minmax(0, 1fr); }
   .education-entry { min-height: 0; }
   .commit-list a { align-items: flex-start; flex-direction: column; gap: 0.2rem; }

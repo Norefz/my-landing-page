@@ -62,8 +62,6 @@ export const projects = [
     windowLabel: 'ritely-pos',
     description:
       'Aplikasi kasir retail untuk mencatat transaksi penjualan, mengelola shift kasir, dan mencocokkan catatan stok dengan jumlah barang fisik.',
-    contribution:
-      'Mengintegrasikan Midtrans Snap untuk pembayaran kasir dan melakukan deployment frontend serta API Flask ke Vercel.',
     stack: ['Python', 'Flask', 'MongoDB', 'JavaScript', 'Webix'],
     repository: 'https://github.com/Norefz/ritely-pos',
     liveUrl: 'https://ritely-pos.vercel.app',
@@ -75,14 +73,6 @@ export const projects = [
     windowLabel: 'planet-fitness',
     description:
       'Aplikasi kebugaran untuk mengelola langganan member dan pemesanan sesi bersama mentor.',
-    contribution:
-      'Projek kelompok. Saya mengintegrasikan layanan pada backend dan frontend; desain antarmuka dikerjakan anggota tim lain.',
-    contributions: [
-      ['Midtrans Snap', 'Pembayaran langganan bulanan dan pembaruan status transaksi melalui webhook.'],
-      ['Google OAuth', 'Login dengan akun Google untuk member dan mentor.'],
-      ['Zoom API', 'Pembuatan tautan pertemuan untuk sesi yang dipesan.'],
-      ['Cloudinary', 'Unggahan foto profil dan video ke penyimpanan cloud.'],
-    ],
     stack: ['PHP', 'Laravel', 'Blade'],
     repository: 'https://github.com/Norefz/planet-fitness',
     liveUrl: '',

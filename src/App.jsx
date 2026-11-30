@@ -133,16 +133,6 @@ function ProjectCard({ project }) {
         <div className="project-copy">
           <div className="project-heading-row"><h3>{project.name}</h3></div>
           <p className="project-description">{project.description}</p>
-          <p className="contribution"><strong>Kontribusi saya</strong><span>{project.contribution}</span></p>
-          {project.contributions && (
-            <ul className="contribution-list">
-              {project.contributions.map(([service, detail]) => (
-                <li key={service}>
-                  <strong>{service}</strong><span>{detail}</span>
-                </li>
-              ))}
-            </ul>
-          )}
           <ul className="project-stack" aria-label={`Teknologi ${project.name}`}>
             {project.stack.map((technology) => {
               const stackTechnology = technologyByName[technology];
