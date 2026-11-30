@@ -30,15 +30,15 @@ CV final ada di `img project/CV.png`. Dokumen yang dibuka dan diunduh ada di `pu
 
 Data projek ada di `src/data.js`. Isi `image` dengan path screenshot asli dan `liveUrl` dengan URL demo ketika tersedia. Kartu sengaja menampilkan status screenshot yang belum tersedia hingga aset ditambahkan. Alt text setiap gambar disimpan bersama datanya.
 
-## Environment untuk email
+## Environment variables
 
 Salin `.env.example` menjadi `.env.local` untuk development atau isi environment variables pada Vercel:
 
+- `GITHUB_TOKEN`: token server-side untuk kalender kontribusi akun dari GitHub GraphQL API. Tambahkan izin `read:user` untuk menghitung kontribusi private/internal jika pengaturan akun mengizinkannya.
 - `RESEND_API_KEY`: API key Resend, hanya dibaca endpoint server.
 - `CONTACT_FROM_EMAIL`: alamat pengirim yang sudah diverifikasi di Resend, misalnya `Portfolio <hello@domainmu.com>`.
-- `GITHUB_TOKEN` (opsional): token read-only untuk menaikkan batas GitHub API.
 
-Form hanya menampilkan sukses setelah Resend menerima permintaan. Jika konfigurasi email belum tersedia, pesan tetap berada di form dan alamat email langsung tersedia sebagai alternatif.
+Aktivitas GitHub memakai kalender kontribusi seluruh akun selama satu tahun terakhir. Token hanya dibaca endpoint server. Form hanya menampilkan sukses setelah Resend menerima permintaan. Jika konfigurasi email belum tersedia, pesan tetap berada di form dan alamat email langsung tersedia sebagai alternatif.
 
 ## Deploy ke Vercel
 

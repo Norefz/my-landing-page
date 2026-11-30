@@ -13,62 +13,54 @@ function createResponse() {
   };
 }
 
-function makeGithubCommit({ repo = 'ritely-pos', sha, message, date, login = 'Norefz' }) {
+function setGithubToken(context, value = 'mock-github-token') {
+  const originalToken = process.env.GITHUB_TOKEN;
+  if (value === null) delete process.env.GITHUB_TOKEN;
+  else process.env.GITHUB_TOKEN = value;
+  context.after(() => {
+    if (originalToken === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = originalToken;
+  });
+}
+
+function makeCalendar(totalContributions, contributionCount = 1) {
   return {
-    sha,
-    html_url: `https://github.com/Norefz/${repo}/commit/${sha}`,
-    author: { login },
-    commit: { message, author: { date } },
+    totalContributions,
+    months: [{ firstDay: '2026-01-01', name: 'January', totalWeeks: 1, year: 2026 }],
+    weeks: [{ contributionDays: Array.from({ length: 7 }, (_, index) => ({
+      date: `2026-01-0${index + 1}`,
+      contributionCount: index === 0 ? contributionCount : 0,
+      contributionLevel: index === 0 ? 'FIRST_QUARTILE' : 'NONE',
+    })) }],
   };
 }
 
-test('GitHub activity paginates, filters by Norefz, sorts, counts and caches results', async (context) => {
+test('GitHub activity returns the full account contribution calendar and caches it', async (context) => {
   clearGithubActivityCache();
+  setGithubToken(context);
   const originalFetch = globalThis.fetch;
   context.after(() => { globalThis.fetch = originalFetch; clearGithubActivityCache(); });
-  const firstDate = new Date(Date.now() - 60_000).toISOString();
-  const crossRepoDate = new Date(Date.now() - 90_000).toISOString();
-  const secondDate = new Date(Date.now() - 120_000).toISOString();
   const requests = [];
 
-  globalThis.fetch = async (url) => {
-    const parsed = new URL(url);
-    requests.push(parsed.href);
-    if (parsed.pathname === '/repos/Norefz/ritely-pos' || parsed.pathname === '/repos/Norefz/planet-fitness') {
-      return new Response(JSON.stringify({ default_branch: 'main' }), { status: 200 });
-    }
-    if (parsed.pathname === '/repos/Norefz/ritely-pos/commits' && parsed.searchParams.get('page') === '2') {
-      return new Response(JSON.stringify([
-        makeGithubCommit({ sha: 'a2', message: 'Commit from other author', date: firstDate, login: 'someone-else' }),
-        makeGithubCommit({ sha: 'a1', message: 'Add cart checkout', date: secondDate }),
-      ]), { status: 200 });
-    }
-    if (parsed.pathname === '/repos/Norefz/ritely-pos/commits') {
-      return new Response(JSON.stringify([
-        makeGithubCommit({ sha: 'a3', message: 'Fix payment webhook', date: firstDate }),
-      ]), {
-        status: 200,
-        headers: { Link: '<https://api.github.com/repos/Norefz/ritely-pos/commits?page=2>; rel="next"' },
-      });
-    }
-    if (parsed.pathname === '/repos/Norefz/planet-fitness/commits') {
-      return new Response(JSON.stringify([
-        makeGithubCommit({ repo: 'planet-fitness', sha: 'p1', message: 'Add mentor session booking', date: crossRepoDate }),
-      ]), { status: 200 });
-    }
-    throw new Error(`Unexpected request ${parsed.href}`);
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url, options });
+    const payload = JSON.parse(options.body);
+    assert.match(payload.query, /contributionCalendar/);
+    assert.equal(payload.variables.login, 'Norefz');
+    assert.ok(payload.variables.from);
+    assert.ok(payload.variables.to);
+    return new Response(JSON.stringify({
+      data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(42, 3) } } },
+    }), { status: 200 });
   };
 
   const res = createResponse();
   await githubActivity({ method: 'GET' }, res);
   assert.equal(res.statusCode, 200);
-  assert.equal(res.body.total, 3);
-  assert.equal(res.body.latest.length, 3);
-  assert.equal(res.body.latest[0].sha, 'a3');
-  assert.equal(res.body.latest[1].sha, 'p1');
-  assert.equal(res.body.latest[1].repo, 'planet-fitness');
-  assert.ok(requests.some((url) => new URL(url).searchParams.get('sha') === 'main'));
-  assert.ok(requests.some((url) => new URL(url).searchParams.get('author') === 'Norefz'));
+  assert.equal(res.body.total, 42);
+  assert.equal(res.body.weeks[0].contributionDays[0].contributionCount, 3);
+  assert.equal(requests[0].url, 'https://api.github.com/graphql');
+  assert.equal(requests[0].options.headers.Authorization, 'Bearer mock-github-token');
 
   const requestCount = requests.length;
   const cachedRes = createResponse();
@@ -80,6 +72,7 @@ test('GitHub activity paginates, filters by Norefz, sorts, counts and caches res
 
 test('GitHub API failure is an error response, not a zero count', async (context) => {
   clearGithubActivityCache();
+  setGithubToken(context);
   const originalFetch = globalThis.fetch;
   context.after(() => { globalThis.fetch = originalFetch; clearGithubActivityCache(); });
   globalThis.fetch = async () => new Response('Unavailable', { status: 503 });
@@ -91,22 +84,30 @@ test('GitHub API failure is an error response, not a zero count', async (context
   assert.equal('total' in res.body, false);
 });
 
-test('successful GitHub API responses with no matching commits report zero', async (context) => {
+test('missing GitHub token is reported as configuration error', async (context) => {
   clearGithubActivityCache();
+  setGithubToken(context, null);
+  const res = createResponse();
+  await githubActivity({ method: 'GET' }, res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.code, 'GITHUB_TOKEN_NOT_CONFIGURED');
+});
+
+test('successful GitHub API responses with no contributions report zero', async (context) => {
+  clearGithubActivityCache();
+  setGithubToken(context);
   const originalFetch = globalThis.fetch;
   context.after(() => { globalThis.fetch = originalFetch; clearGithubActivityCache(); });
-  globalThis.fetch = async (url) => {
-    const pathname = new URL(url).pathname;
-    if (pathname.endsWith('/commits')) return new Response(JSON.stringify([]), { status: 200 });
-    return new Response(JSON.stringify({ default_branch: 'main' }), { status: 200 });
-  };
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(0, 0) } } },
+  }), { status: 200 });
 
   const res = createResponse();
   await githubActivity({ method: 'GET' }, res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.status, 'ok');
   assert.equal(res.body.total, 0);
-  assert.deepEqual(res.body.latest, []);
+  assert.equal(res.body.weeks[0].contributionDays[0].contributionCount, 0);
 });
 
 test('contact validates fields and reports missing email configuration', async (context) => {

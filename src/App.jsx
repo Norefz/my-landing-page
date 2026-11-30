@@ -277,55 +277,116 @@ function CareerSection() {
   );
 }
 
+const contributionLevelClass = {
+  NONE: 'contribution-day--none',
+  FIRST_QUARTILE: 'contribution-day--low',
+  SECOND_QUARTILE: 'contribution-day--medium',
+  THIRD_QUARTILE: 'contribution-day--high',
+  FOURTH_QUARTILE: 'contribution-day--highest',
+};
+
+function ContributionCalendar({ calendar }) {
+  const monthLabels = calendar.weeks.flatMap((week, index) => {
+    const firstDay = week.contributionDays.find((day) => day.date.endsWith('-01'))
+      ?? (index === 0 ? week.contributionDays[0] : null);
+    if (!firstDay) return [];
+    return [{ index, label: new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' }).format(new Date(`${firstDay.date}T00:00:00Z`)) }];
+  });
+
+  return (
+    <div className="contribution-calendar">
+      <div className="contribution-scroll" role="region" aria-label="GitHub contribution calendar; scroll horizontally to view all months" tabIndex={0}>
+        <div className="contribution-chart">
+          <div className="contribution-month-row" aria-hidden="true">
+            <span className="contribution-axis-spacer" />
+            <div className="contribution-months" style={{ gridTemplateColumns: `repeat(${calendar.weeks.length}, var(--contribution-cell))` }}>
+              {monthLabels.map(({ index, label }) => (
+                <span className="contribution-month" key={`${index}-${label}`} style={{ gridColumnStart: index + 1 }}>{label}</span>
+              ))}
+            </div>
+          </div>
+          <div className="contribution-chart-row">
+            <div className="contribution-weekdays" aria-hidden="true">
+              {['', 'Mon', '', 'Wed', '', 'Fri', ''].map((label, index) => <span key={index}>{label}</span>)}
+            </div>
+            <div
+              className="contribution-weeks"
+              role="img"
+              aria-label={`${calendar.total} GitHub contributions across all account activity over the last year`}
+            >
+              {calendar.weeks.map((week, weekIndex) => (
+                <div className="contribution-week" key={week.contributionDays[0]?.date ?? weekIndex}>
+                  {week.contributionDays.map((day) => {
+                    const count = day.contributionCount;
+                    const detail = `${count} contribution${count === 1 ? '' : 's'} on ${formatCalendarDate(day.date)}`;
+                    return (
+                      <span
+                        className={`contribution-day ${contributionLevelClass[day.contributionLevel] ?? 'contribution-day--none'}`}
+                        key={day.date}
+                        title={detail}
+                        aria-hidden="true"
+                      />
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="contribution-legend" aria-hidden="true">
+        <span>Less</span>
+        {['none', 'low', 'medium', 'high', 'highest'].map((level) => <span className={`contribution-day contribution-day--${level}`} key={level} />)}
+        <span>More</span>
+      </div>
+    </div>
+  );
+}
+
+function formatCalendarDate(date) {
+  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+}
+
 function GithubActivity() {
-  const [activity, setActivity] = useState({ state: 'loading', data: null });
+  const [activity, setActivity] = useState({ state: 'loading', data: null, code: '' });
 
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/github-activity', { signal: controller.signal })
       .then(async (response) => {
         const data = await response.json();
-        if (!response.ok || data.status !== 'ok') throw new Error(data.message || 'Request failed');
+        if (!response.ok || data.status !== 'ok') {
+          const error = new Error(data.message || 'Request failed');
+          error.code = data.code ?? '';
+          throw error;
+        }
         setActivity({ state: 'ready', data });
       })
       .catch((error) => {
-        if (error.name !== 'AbortError') setActivity({ state: 'error', data: null });
+        if (error.name !== 'AbortError') setActivity({ state: 'error', data: null, code: error.code ?? '' });
       });
     return () => controller.abort();
   }, []);
 
   return (
     <Section id="github-activity" title="GitHub Activity">
-      <p className="section-intro">My commits over the last 90 days across Ritely POS and Planet Fitness.</p>
+      <p className="section-intro">Contribution activity across your GitHub account over the last year.</p>
       {activity.state === 'loading' && <p className="activity-state" role="status">Loading GitHub activity…</p>}
       {activity.state === 'error' && (
         <p className="activity-state" role="status">
-          GitHub activity is currently unavailable. <ExternalProfileLink />
+          {activity.code === 'GITHUB_TOKEN_NOT_CONFIGURED'
+            ? 'The GitHub contribution calendar is not configured yet.'
+            : 'GitHub activity is currently unavailable.'} <ExternalProfileLink />
         </p>
       )}
       {activity.state === 'ready' && (
         <>
           <p className="commit-total">
             <span className="commit-number">{activity.data.total}</span>
-            <span>commits on the default branches</span>
+            <span>contributions in the last year</span>
           </p>
-          {activity.data.latest.length > 0 ? (
-            <ul className="commit-list">
-              {activity.data.latest.map((commit) => (
-                <li key={`${commit.repo}-${commit.sha}`}>
-                  <a href={commit.url} target="_blank" rel="noopener noreferrer">
-                    <span className="commit-message">{commit.message}</span>
-                    <span className="commit-meta">
-                      <span>{commit.repo}</span>
-                      <time dateTime={commit.date}>{formatDate(commit.date)}</time>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="activity-state">No matching commits were found during this period. <ExternalProfileLink /></p>
-          )}
+          <ContributionCalendar calendar={activity.data} />
+          {activity.data.total === 0 && <p className="activity-state">No contributions were recorded during this period. <ExternalProfileLink /></p>}
         </>
       )}
     </Section>
@@ -334,10 +395,6 @@ function GithubActivity() {
 
 function ExternalProfileLink() {
   return <a className="text-link" href="https://github.com/Norefz" target="_blank" rel="noopener noreferrer">View GitHub profile <ArrowUpRight size={14} aria-hidden="true" /></a>;
-}
-
-function formatDate(date) {
-  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
 }
 
 function ContactDialog({ open, onClose }) {
