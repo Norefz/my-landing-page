@@ -5,9 +5,12 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   Check,
+  ChevronDown,
+  ChevronUp,
   Code2,
   ExternalLink,
   FileText,
+  Globe2,
   Github,
   Linkedin,
   Mail,
@@ -102,16 +105,6 @@ function ProjectCard({ project }) {
           <span className="window-led" aria-hidden="true" />
           <code>~/projects/{project.windowLabel}</code>
         </div>
-        <a
-          className="icon-link project-repo"
-          href={project.repository}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Buka repositori ${project.name}`}
-          title={`Buka repositori ${project.name}`}
-        >
-          <Github size={18} aria-hidden="true" />
-        </a>
       </div>
       <div className="project-row">
         <div className="project-visual">
@@ -147,11 +140,22 @@ function ProjectCard({ project }) {
           <ul className="project-stack" aria-label={`Teknologi ${project.name}`}>
             {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
           </ul>
-          {project.liveUrl && (
-            <a className="text-link project-live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-              Open <ArrowUpRight size={15} aria-hidden="true" />
+          <div className="project-actions">
+            {project.liveUrl && (
+              <a className="project-action" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                <Globe2 size={14} aria-hidden="true" /> Website
+              </a>
+            )}
+            <a
+              className="project-action"
+              href={project.repository}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Buka repositori ${project.name}`}
+            >
+              <Github size={14} aria-hidden="true" /> Source
             </a>
-          )}
+          </div>
         </div>
       </div>
     </article>
@@ -331,6 +335,8 @@ function CvDialog({ open, onClose }) {
 export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const visibleProjects = showAllProjects ? projects : projects.slice(0, 4);
 
   return (
     <>
@@ -384,9 +390,9 @@ export default function App() {
 
         <Section id="tech-stack" title="Tech Stack">
           <ul className="tech-grid">
-            {technologies.map(({ name, Icon }) => (
+            {technologies.map(({ name, Icon, color }) => (
               <li key={name} className="tech-item">
-                <Icon className="tech-icon" aria-hidden="true" />
+                <Icon className="tech-icon" style={{ color }} aria-hidden="true" />
                 <span>{name}</span>
               </li>
             ))}
@@ -394,9 +400,21 @@ export default function App() {
         </Section>
 
         <Section id="projek" title="Projek" className="projects-section">
-          <div className="project-list">
-            {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+          <div id="project-list" className="project-list">
+            {visibleProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
           </div>
+          {projects.length > 4 && (
+            <button
+              className="button button-secondary project-more"
+              type="button"
+              aria-expanded={showAllProjects}
+              aria-controls="project-list"
+              onClick={() => setShowAllProjects((shown) => !shown)}
+            >
+              {showAllProjects ? 'Tampilkan lebih sedikit' : 'Lihat projek lainnya'}
+              {showAllProjects ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+            </button>
+          )}
         </Section>
 
         <Section id="pendidikan" title="Pendidikan">

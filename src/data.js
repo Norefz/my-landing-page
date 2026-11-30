@@ -41,19 +41,19 @@ export const experience = {
 };
 
 export const technologies = [
-  { name: 'Python', Icon: SiPython },
-  { name: 'Flask', Icon: SiFlask },
-  { name: 'PHP', Icon: SiPhp },
-  { name: 'Laravel', Icon: SiLaravel },
-  { name: 'MySQL', Icon: SiMysql },
-  { name: 'MongoDB', Icon: SiMongodb },
-  { name: 'JavaScript', Icon: SiJavascript },
-  { name: 'React', Icon: SiReact },
-  { name: 'Vite', Icon: SiVite },
-  { name: 'Git', Icon: SiGit },
-  { name: 'GitHub', Icon: SiGithub },
-  { name: 'Vercel', Icon: SiVercel },
-  { name: 'Railway', Icon: SiRailway },
+  { name: 'Python', Icon: SiPython, color: '#3776AB' },
+  { name: 'Flask', Icon: SiFlask, color: '#e8edf2' },
+  { name: 'PHP', Icon: SiPhp, color: '#777BB4' },
+  { name: 'Laravel', Icon: SiLaravel, color: '#FF2D20' },
+  { name: 'MySQL', Icon: SiMysql, color: '#4479A1' },
+  { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
+  { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E' },
+  { name: 'React', Icon: SiReact, color: '#61DAFB' },
+  { name: 'Vite', Icon: SiVite, color: '#A78BFA' },
+  { name: 'Git', Icon: SiGit, color: '#F05032' },
+  { name: 'GitHub', Icon: SiGithub, color: '#F0F6FC' },
+  { name: 'Vercel', Icon: SiVercel, color: '#F0F6FC' },
+  { name: 'Railway', Icon: SiRailway, color: '#A78BFA' },
 ];
 
 export const projects = [

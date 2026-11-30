@@ -66,7 +66,7 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .profile-role span { padding: 0 0.18rem; color: var(--muted); }
 .profile-intro { max-width: 65ch; margin: 1rem 0 1.1rem; color: #d7dae1; font-size: 1rem; line-height: 1.64; }
 .profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.85rem; }
-.button, .profile-link, .text-link, .icon-link, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-decoration: none; }
+.button, .profile-link, .text-link, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-decoration: none; }
 .button { min-height: 2.65rem; padding: 0.56rem 0.9rem; border: 0; border-radius: 0.62rem; cursor: pointer; font-size: 0.9rem; font-weight: 650; line-height: 1.2; transition: background-color 140ms ease, color 140ms ease; }
 .button-primary { background: var(--accent); color: #101216; }
 .button-primary:hover { background: #a3c5ff; }
@@ -105,30 +105,22 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .tech-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
 .tech-item { display: flex; min-width: 0; min-height: 5.4rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.48rem; border-radius: 0.62rem; background: var(--panel-raised); color: #e0e3e9; font-size: 0.9rem; line-height: 1.25; text-align: center; transition: background-color 140ms ease, color 140ms ease; }
 .tech-item:hover { background: #2a3441; color: #fff; }
-.tech-icon { width: 1.75rem; height: 1.75rem; color: #d3dae6; }
-.tech-item:nth-child(1) .tech-icon { color: #ffd34e; }
-.tech-item:nth-child(2) .tech-icon { color: #d2c5aa; }
-.tech-item:nth-child(3) .tech-icon { color: #a9b8e1; }
-.tech-item:nth-child(4) .tech-icon { color: #f08b98; }
-.tech-item:nth-child(7) .tech-icon { color: #f4d24f; }
-.tech-item:nth-child(8) .tech-icon { color: #69d1ef; }
+.tech-icon { width: 1.75rem; height: 1.75rem; }
 
 .section-intro { margin: -0.1rem 0 0.9rem; color: #d2d7e0; font-size: 0.94rem; }
 .projects-section .section-body { padding-bottom: 0.7rem; }
-.project-list { display: grid; gap: 1rem; }
+.project-list { display: grid; gap: 0.75rem; }
 .project-window { overflow: hidden; border-radius: 0.8rem; background: #20252d; }
 .project-windowbar { min-height: 40px; background: #2b323d; }
 .project-window-title { display: inline-flex; min-width: 0; align-items: center; gap: 0.62rem; }
 .project-window-title code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.project-row { display: grid; grid-template-columns: minmax(250px, 0.92fr) minmax(0, 1.08fr); gap: 1.1rem; align-items: stretch; padding: 0.85rem; }
-.project-visual { overflow: hidden; min-width: 0; border-radius: 0.55rem; background: #15191f; aspect-ratio: 1.52; }
+.project-row { display: grid; grid-template-columns: minmax(250px, 0.92fr) minmax(0, 1.08fr); gap: 0.85rem; align-items: start; padding: 0.65rem; }
+.project-visual { overflow: hidden; min-width: 0; height: 180px; border-radius: 0.55rem; background: #15191f; }
 .project-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .image-pending { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem; padding: 1rem; color: #c0c7d2; font-size: 0.9rem; text-align: center; }
 .image-pending svg { color: var(--accent); }
 .project-copy { min-width: 0; padding: 0.15rem 0.4rem 0.15rem 0; }
 .project-heading-row h3 { margin: 0; font-size: 1.12rem; font-weight: 680; }
-.icon-link { width: 2.4rem; height: 2.4rem; flex: 0 0 auto; color: #e4e8ef; transition: background-color 140ms ease, color 140ms ease; }
-.icon-link:hover { background: #37414f; color: var(--accent); }
 .project-description, .contribution { margin: 0.38rem 0 0; color: #d1d6df; font-size: 1rem; line-height: 1.55; }
 .contribution { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); gap: 0.4rem; margin-top: 0.62rem; }
 .contribution strong { color: var(--accent); font-weight: 620; }
@@ -137,7 +129,10 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .contribution-list strong { color: #f3f4f6; font-weight: 650; }
 .project-stack { display: flex; flex-wrap: wrap; gap: 0.38rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
 .project-stack li { padding: 0.26rem 0.6rem; border-radius: 999px; background: #303844; color: #e0e5ed; font-size: 0.76rem; line-height: 1.35; }
-.project-live { min-height: 2.2rem; margin-top: 0.6rem; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+.project-action { display: inline-flex; min-height: 2rem; align-items: center; justify-content: center; gap: 0.38rem; padding: 0.34rem 0.68rem; border-radius: 0.4rem; background: #f3f4f6; color: #101216; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: background-color 140ms ease, color 140ms ease; }
+.project-action:hover { background: #dbe7fb; color: #101216; }
+.project-more { margin-top: 0.9rem; }
 .text-link { gap: 0.25rem; color: var(--accent); font-size: 0.88rem; text-decoration: none; }
 .project-repo { margin: -0.2rem -0.45rem -0.2rem auto; }
 
@@ -221,7 +216,7 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
   .tech-item { min-height: 5.2rem; font-size: 0.88rem; }
   .tech-icon { width: 1.65rem; height: 1.65rem; }
   .project-row { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding: 0.7rem; }
-  .project-visual { aspect-ratio: 1.66; }
+  .project-visual { height: 190px; }
   .project-copy { padding: 0 0.15rem 0.2rem; }
   .contribution { grid-template-columns: 1fr; gap: 0.12rem; }
   .contribution-list li { grid-template-columns: 7.4rem minmax(0, 1fr); }
