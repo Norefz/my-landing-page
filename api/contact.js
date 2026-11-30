@@ -10,7 +10,7 @@ export function clearContactRateLimits() {
 
 export default async function contact(req, res) {
   if (req.method !== 'POST') {
-    return sendJson(res, 405, { status: 'error', message: 'Metode tidak didukung.' }, { Allow: 'POST' });
+    return sendJson(res, 405, { status: 'error', message: 'Method not allowed.' }, { Allow: 'POST' });
   }
 
   let body;
@@ -20,7 +20,7 @@ export default async function contact(req, res) {
     const tooLarge = error.message === 'BODY_TOO_LARGE';
     return sendJson(res, tooLarge ? 413 : 400, {
       status: 'error',
-      message: tooLarge ? 'Pesan terlalu besar.' : 'Format permintaan tidak valid.',
+      message: tooLarge ? 'Message is too large.' : 'Invalid request format.',
     });
   }
 
@@ -29,12 +29,12 @@ export default async function contact(req, res) {
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
   if (typeof body.website === 'string' && body.website.trim()) {
-    return sendJson(res, 200, { status: 'ok', message: 'Pesan berhasil dikirim.' });
+    return sendJson(res, 200, { status: 'ok', message: 'Message sent successfully.' });
   }
   if (!name || name.length > 100 || !emailPattern.test(email) || email.length > 254 || !message || message.length > 5000) {
     return sendJson(res, 400, {
       status: 'error',
-      message: 'Periksa kembali nama, alamat email, dan pesan. Pesan maksimal 5.000 karakter.',
+      message: 'Please check your name, email address, and message. Messages must be 5,000 characters or fewer.',
     });
   }
 
@@ -44,7 +44,7 @@ export default async function contact(req, res) {
     return sendJson(res, 503, {
       status: 'error',
       code: 'EMAIL_NOT_CONFIGURED',
-      message: 'Pengiriman pesan belum dikonfigurasi. Silakan hubungi saya lewat email.',
+      message: 'Message delivery is not configured yet. Please contact me by email instead.',
     });
   }
 
@@ -59,7 +59,7 @@ export default async function contact(req, res) {
   if (Date.now() - lastSent < 30_000) {
     return sendJson(res, 429, {
       status: 'error',
-      message: 'Tunggu sebentar sebelum mengirim pesan lagi.',
+      message: 'Please wait a moment before sending another message.',
     }, { 'Retry-After': '30' });
   }
 
@@ -74,8 +74,8 @@ export default async function contact(req, res) {
         from,
         to: [recipient],
         reply_to: email,
-        subject: `Pesan portofolio dari ${name}`,
-        text: `Nama: ${name}\nEmail: ${email}\n\n${message}`,
+        subject: `Portfolio message from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
       }),
       signal: AbortSignal.timeout(10_000),
     });
@@ -83,16 +83,16 @@ export default async function contact(req, res) {
       console.error('Resend rejected contact message:', providerResponse.status);
       return sendJson(res, 502, {
         status: 'error',
-        message: 'Pesan belum berhasil dikirim. Coba lagi beberapa saat lagi.',
+        message: 'Your message could not be sent. Please try again shortly.',
       });
     }
     ipLastSent.set(ip, Date.now());
-    return sendJson(res, 200, { status: 'ok', message: 'Pesan berhasil dikirim.' });
+    return sendJson(res, 200, { status: 'ok', message: 'Message sent successfully.' });
   } catch (error) {
     console.error('Contact message request failed:', error);
     return sendJson(res, 502, {
       status: 'error',
-      message: 'Pesan belum berhasil dikirim. Coba lagi beberapa saat lagi.',
+      message: 'Your message could not be sent. Please try again shortly.',
     });
   }
 }

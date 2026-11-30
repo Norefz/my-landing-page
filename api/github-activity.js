@@ -85,7 +85,7 @@ export function clearGithubActivityCache() {
 
 export default async function githubActivity(req, res) {
   if (req.method !== 'GET') {
-    return sendJson(res, 405, { status: 'error', message: 'Metode tidak didukung.' }, { Allow: 'GET' });
+    return sendJson(res, 405, { status: 'error', message: 'Method not allowed.' }, { Allow: 'GET' });
   }
 
   const now = Date.now();
@@ -111,7 +111,7 @@ export default async function githubActivity(req, res) {
     return sendJson(
       res,
       502,
-      { status: 'error', message: 'Aktivitas GitHub belum dapat dimuat.' },
+      { status: 'error', message: 'GitHub activity is currently unavailable.' },
       { 'Cache-Control': 'no-store' },
     );
   }

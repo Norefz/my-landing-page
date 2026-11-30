@@ -89,7 +89,7 @@ function Section({ id, title, children, className = '', action = null }) {
 
 function HeroTerminal() {
   return (
-    <aside className="hero-terminal" aria-label="Ringkasan profil Erlan">
+    <aside className="hero-terminal" aria-label="Erlan’s profile summary">
       <div className="terminal-windowbar">
         <span className="window-led" aria-hidden="true" />
         <code>~/portfolio/overview</code>
@@ -123,16 +123,16 @@ function ProjectCard({ project }) {
               onError={() => setImageFailed(true)}
             />
           ) : (
-            <div className="image-pending" role="img" aria-label={`${project.imageAlt}. Aset belum tersedia.`}>
+            <div className="image-pending" role="img" aria-label={`${project.imageAlt}. Screenshot not available yet.`}>
               <Code2 size={28} aria-hidden="true" />
-              <span>Screenshot belum tersedia</span>
+              <span>Screenshot not available yet</span>
             </div>
           )}
         </div>
         <div className="project-copy">
           <div className="project-heading-row"><h3>{project.name}</h3></div>
           <p className="project-description">{project.description}</p>
-          <ul className="project-stack" aria-label={`Teknologi ${project.name}`}>
+          <ul className="project-stack" aria-label={`${project.name} technologies`}>
             {project.stack.map((technology) => {
               const stackTechnology = technologyByName[technology];
               const StackIcon = stackTechnology?.Icon ?? Code2;
@@ -155,7 +155,7 @@ function ProjectCard({ project }) {
               href={project.repository}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Buka repositori ${project.name}`}
+              aria-label={`Open ${project.name} repository`}
             >
               <Github size={14} aria-hidden="true" /> Source
             </a>
@@ -182,8 +182,8 @@ function CareerSection() {
   }
 
   return (
-    <Section id="pengalaman" title="Pengalaman & Pendidikan" className="career-section">
-      <div className="career-tabs" role="tablist" aria-label="Pengalaman dan pendidikan" onKeyDown={handleTabKeyDown}>
+    <Section id="experience-education" title="Experience & Education" className="career-section">
+      <div className="career-tabs" role="tablist" aria-label="Experience and education" onKeyDown={handleTabKeyDown}>
         <button
           ref={(element) => { tabRefs.current.experience = element; }}
           id="experience-tab"
@@ -195,7 +195,7 @@ function CareerSection() {
           tabIndex={activeTab === 'experience' ? 0 : -1}
           onClick={() => setActiveTab('experience')}
         >
-          Pengalaman
+          Experience
         </button>
         <button
           ref={(element) => { tabRefs.current.education = element; }}
@@ -208,7 +208,7 @@ function CareerSection() {
           tabIndex={activeTab === 'education' ? 0 : -1}
           onClick={() => setActiveTab('education')}
         >
-          Pendidikan
+          Education
         </button>
       </div>
 
@@ -216,7 +216,7 @@ function CareerSection() {
         <div id="experience-panel" className="career-panel" role="tabpanel" aria-labelledby="experience-tab" tabIndex={0}>
           <article className="career-entry">
             <div className="career-logo-frame">
-              <img className="career-logo-image" src="/images/educa-studio.png" alt="Logo Educa Studio" width="64" height="64" />
+              <img className="career-logo-image" src="/images/educa-studio.png" alt="Educa Studio logo" width="64" height="64" />
             </div>
             <div className="career-entry-copy">
               <div className="career-entry-heading">
@@ -237,7 +237,7 @@ function CareerSection() {
                   <img
                     className={`career-logo-image ${item.logoClass ?? ''}`}
                     src={item.logo}
-                    alt={`Logo ${item.institution}`}
+                    alt={`${item.institution} logo`}
                     width="64"
                     height="64"
                     loading="lazy"
@@ -278,19 +278,19 @@ function GithubActivity() {
   }, []);
 
   return (
-    <Section id="aktivitas-github" title="Aktivitas GitHub">
-      <p className="section-intro">Commit saya dalam 90 hari terakhir di Ritely POS dan Planet Fitness.</p>
-      {activity.state === 'loading' && <p className="activity-state" role="status">Memuat aktivitas GitHub…</p>}
+    <Section id="github-activity" title="GitHub Activity">
+      <p className="section-intro">My commits over the last 90 days across Ritely POS and Planet Fitness.</p>
+      {activity.state === 'loading' && <p className="activity-state" role="status">Loading GitHub activity…</p>}
       {activity.state === 'error' && (
         <p className="activity-state" role="status">
-          Aktivitas belum dapat dimuat. <ExternalProfileLink />
+          GitHub activity is currently unavailable. <ExternalProfileLink />
         </p>
       )}
       {activity.state === 'ready' && (
         <>
           <p className="commit-total">
             <span className="commit-number">{activity.data.total}</span>
-            <span>commit pada default branch</span>
+            <span>commits on the default branches</span>
           </p>
           {activity.data.latest.length > 0 ? (
             <ul className="commit-list">
@@ -307,7 +307,7 @@ function GithubActivity() {
               ))}
             </ul>
           ) : (
-            <p className="activity-state">Belum ada commit yang cocok pada periode ini. <ExternalProfileLink /></p>
+            <p className="activity-state">No matching commits were found during this period. <ExternalProfileLink /></p>
           )}
         </>
       )}
@@ -316,11 +316,11 @@ function GithubActivity() {
 }
 
 function ExternalProfileLink() {
-  return <a className="text-link" href="https://github.com/Norefz" target="_blank" rel="noopener noreferrer">Lihat profil GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>;
+  return <a className="text-link" href="https://github.com/Norefz" target="_blank" rel="noopener noreferrer">View GitHub profile <ArrowUpRight size={14} aria-hidden="true" /></a>;
 }
 
 function formatDate(date) {
-  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
+  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
 }
 
 function ContactDialog({ open, onClose }) {
@@ -348,11 +348,11 @@ function ContactDialog({ open, onClose }) {
         }),
       });
       const result = await response.json();
-      if (!response.ok || result.status !== 'ok') throw new Error(result.message || 'Pesan belum berhasil dikirim.');
-      setNotice({ type: 'success', text: 'Pesan berhasil dikirim. Terima kasih sudah menghubungi saya.' });
+      if (!response.ok || result.status !== 'ok') throw new Error(result.message || 'Your message could not be sent.');
+      setNotice({ type: 'success', text: 'Message sent successfully. Thanks for reaching out.' });
       form.reset();
     } catch (error) {
-      setNotice({ type: 'error', text: error.message || 'Pesan belum berhasil dikirim. Coba lagi.' });
+      setNotice({ type: 'error', text: error.message || 'Your message could not be sent. Please try again.' });
     } finally {
       setIsSending(false);
     }
@@ -362,20 +362,20 @@ function ContactDialog({ open, onClose }) {
     <Dialog open={open} titleId="contact-dialog-title" onClose={onClose} initialFocusRef={closeRef} className="contact-modal">
       <div className="modal-header">
         <div>
-          <h2 id="contact-dialog-title">Kirim pesan</h2>
+          <h2 id="contact-dialog-title">Send a message</h2>
         </div>
-        <button ref={closeRef} type="button" className="icon-button" onClick={onClose} aria-label="Tutup formulir kontak">
+        <button ref={closeRef} type="button" className="icon-button" onClick={onClose} aria-label="Close contact form">
           <X size={20} aria-hidden="true" />
         </button>
       </div>
       <form className="contact-form" onSubmit={submitMessage}>
-        <label htmlFor="contact-name">Nama</label>
+        <label htmlFor="contact-name">Name</label>
         <input id="contact-name" name="name" type="text" autoComplete="name" maxLength="100" required />
 
         <label htmlFor="contact-email">Email</label>
         <input id="contact-email" name="email" type="email" autoComplete="email" spellCheck="false" maxLength="254" required />
 
-        <label htmlFor="contact-message">Pesan</label>
+        <label htmlFor="contact-message">Message</label>
         <textarea id="contact-message" name="message" rows="5" maxLength="5000" required />
 
         <label className="honeypot" aria-hidden="true" htmlFor="contact-website">Website</label>
@@ -388,10 +388,10 @@ function ContactDialog({ open, onClose }) {
           </p>
         )}
         <button className="button button-primary send-button" type="submit" disabled={isSending}>
-          {isSending ? 'Mengirim…' : 'Kirim'}
+          {isSending ? 'Sending…' : 'Send'}
         </button>
       </form>
-      <p className="email-fallback">Atau email <a href="mailto:erlanggapratama.dev@gmail.com">erlanggapratama.dev@gmail.com</a></p>
+      <p className="email-fallback">Or email <a href="mailto:erlanggapratama.dev@gmail.com">erlanggapratama.dev@gmail.com</a></p>
     </Dialog>
   );
 }
@@ -402,24 +402,24 @@ function CvDialog({ open, onClose }) {
     <Dialog open={open} titleId="cv-dialog-title" onClose={onClose} initialFocusRef={closeRef} className="cv-modal">
       <div className="cv-toolbar">
         <div className="cv-title">
-          <button ref={closeRef} type="button" className="icon-button" onClick={onClose} aria-label="Tutup pratinjau CV">
+          <button ref={closeRef} type="button" className="icon-button" onClick={onClose} aria-label="Close CV preview">
             <X size={20} aria-hidden="true" />
           </button>
-          <h2 id="cv-dialog-title">Pratinjau CV</h2>
+          <h2 id="cv-dialog-title">CV Preview</h2>
         </div>
         <div className="cv-actions">
           <a className="button button-secondary" href={profile.cvPath} target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={15} aria-hidden="true" /><span>Buka di tab baru</span>
+            <ExternalLink size={15} aria-hidden="true" /><span>Open in new tab</span>
           </a>
           <a className="button button-primary" href={profile.cvPath} download="CV-Erlangga-Bintang-Pratama.pdf">
-            <ArrowDownToLine size={15} aria-hidden="true" /><span>Unduh CV</span>
+            <ArrowDownToLine size={15} aria-hidden="true" /><span>Download CV</span>
           </a>
         </div>
       </div>
       <div className="cv-preview">
         <img
           src={profile.cvImagePath}
-          alt="Pratinjau satu halaman CV Erlangga Bintang Pratama"
+          alt="One-page CV preview for Erlangga Bintang Pratama"
           width="1055"
           height="1491"
           loading="lazy"
@@ -438,24 +438,24 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">Lewati ke konten utama</a>
+      <a className="skip-link" href="#main">Skip to main content</a>
       <header className="waybar">
-        <nav className="workspace-nav" aria-label="Navigasi bagian portofolio">
-          <a href="#pengalaman">Pengalaman</a>
-          <a href="#tech-stack">Tech stack</a>
-          <a href="#projek">Projek</a>
-          <a href="#contact">Contact me</a>
+        <nav className="workspace-nav" aria-label="Portfolio section navigation">
+          <a href="#experience-education">Experience</a>
+          <a href="#tech-stack">Tech Stack</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact Me</a>
         </nav>
       </header>
       <main id="main" className="page-shell">
-        <section id="profil" className="profile-section" aria-labelledby="profile-name">
+        <section id="profile" className="profile-section" aria-labelledby="profile-name">
           <div className="profile-content">
             <h1 id="profile-name">{profile.name}</h1>
             <p className="profile-role">{profile.title} <span aria-hidden="true">·</span> {profile.location}</p>
             <p className="profile-intro">{profile.introduction}</p>
             <div className="profile-actions">
               <button type="button" className="button button-primary cv-open" onClick={() => setCvOpen(true)}>
-                <FileText size={16} aria-hidden="true" /> Lihat CV
+                <FileText size={16} aria-hidden="true" /> View CV
               </button>
               {profile.links.map((link) => {
                 const Icon = iconForProfileLink[link.kind];
@@ -489,8 +489,8 @@ export default function App() {
         </Section>
 
         <Section
-          id="projek"
-          title="Projek"
+          id="projects"
+          title="Projects"
           className="projects-section"
           action={projects.length > 4 && (
             <button
@@ -500,7 +500,7 @@ export default function App() {
               aria-controls="project-list"
               onClick={() => setShowAllProjects((shown) => !shown)}
             >
-              {showAllProjects ? 'Tampilkan lebih sedikit' : 'Lihat projek lainnya'}
+              {showAllProjects ? 'Show fewer projects' : 'View more projects'}
               {showAllProjects ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
             </button>
           )}
@@ -515,11 +515,11 @@ export default function App() {
         <Section id="contact" title="Contact Me" className="contact-section">
           <div className="contact-row">
             <div>
-              <p>Ingin membahas kesempatan magang atau salah satu projek saya?</p>
+              <p>Interested in discussing an internship opportunity or one of my projects?</p>
               <a className="contact-email" href="mailto:erlanggapratama.dev@gmail.com">erlanggapratama.dev@gmail.com</a>
             </div>
             <button className="button button-primary" type="button" onClick={() => setContactOpen(true)}>
-              <Mail size={16} aria-hidden="true" /> Kirim pesan
+              <Mail size={16} aria-hidden="true" /> Send a message
             </button>
           </div>
         </Section>

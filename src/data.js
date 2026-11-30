@@ -19,7 +19,7 @@ export const profile = {
   title: 'Software Engineer',
   location: 'Salatiga',
   introduction:
-    'Saya Erlan, mahasiswa Teknik Informatika UKSW yang suka membangun bagian di balik layar aplikasi. Saya pernah mengintegrasikan pembayaran untuk aplikasi kasir dan membuat status langganan di aplikasi kebugaran diperbarui otomatis setelah pembayaran berhasil.',
+    'I’m Erlan, an Informatics Engineering student at UKSW who enjoys building the systems behind applications. I’ve integrated payments for a point-of-sale app and automated subscription updates in a fitness app after successful payments.',
   cvPath: '/CV-Erlangga-Bintang-Pratama.pdf',
   cvImagePath: '/CV-Erlangga-Bintang-Pratama.png',
   links: [
@@ -35,9 +35,9 @@ export const profile = {
 
 export const experience = {
   company: 'Educa Studio Salatiga',
-  role: 'Magang Pengembangan Web Frontend',
-  period: 'Februari–April 2022',
-  description: 'Membuat landing page dan mengembangkan tampilan website penjualan.',
+  role: 'Frontend Web Development Intern',
+  period: 'February–April 2022',
+  description: 'Built landing pages and developed the storefront website interface.',
 };
 
 export const technologies = [
@@ -61,38 +61,38 @@ export const projects = [
     name: 'Ritely POS',
     windowLabel: 'ritely-pos',
     description:
-      'Aplikasi kasir retail untuk mencatat transaksi penjualan, mengelola shift kasir, dan mencocokkan catatan stok dengan jumlah barang fisik.',
+      'A retail point-of-sale app for recording sales, managing cashier shifts, and reconciling inventory records with physical stock.',
     stack: ['Python', 'Flask', 'MongoDB', 'JavaScript', 'Webix'],
     repository: 'https://github.com/Norefz/ritely-pos',
     liveUrl: 'https://ritely-pos.vercel.app',
     image: '',
-    imageAlt: 'Screenshot layar kasir Ritely POS dengan produk di keranjang',
+    imageAlt: 'Ritely POS cashier screen showing products in the cart',
   },
   {
     name: 'Planet Fitness',
     windowLabel: 'planet-fitness',
     description:
-      'Aplikasi kebugaran untuk mengelola langganan member dan pemesanan sesi bersama mentor.',
+      'A fitness app for managing member subscriptions and booking sessions with mentors.',
     stack: ['PHP', 'Laravel', 'Blade'],
     repository: 'https://github.com/Norefz/planet-fitness',
     liveUrl: '',
     image: '',
-    imageAlt: 'Screenshot halaman pembayaran atau pemesanan sesi Planet Fitness',
+    imageAlt: 'Planet Fitness payment or session booking screen',
   },
 ];
 
 export const education = [
   {
     institution: 'Universitas Kristen Satya Wacana',
-    period: '2024–sekarang',
-    program: 'S1 Teknik Informatika · Fakultas Teknologi Informasi',
+    period: '2024–present',
+    program: 'Bachelor of Informatics Engineering · Faculty of Information Technology',
     logo: '/images/uksw.png',
     logoClass: 'career-logo-image--uksw',
   },
   {
     institution: 'SMK Negeri 1 Tengaran',
     period: '2020–2023',
-    program: 'Rekayasa Perangkat Lunak',
+    program: 'Software Engineering',
     logo: '/images/smkn-tengaran.jpg',
   },
 ];
