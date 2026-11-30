@@ -86,10 +86,13 @@ export const education = [
     institution: 'Universitas Kristen Satya Wacana',
     period: '2024–sekarang',
     program: 'S1 Teknik Informatika · Fakultas Teknologi Informasi',
+    logo: '/images/uksw.png',
+    logoClass: 'career-logo-image--uksw',
   },
   {
     institution: 'SMK Negeri 1 Tengaran',
     period: '2020–2023',
     program: 'Rekayasa Perangkat Lunak',
+    logo: '/images/smkn-tengaran.jpg',
   },
 ];

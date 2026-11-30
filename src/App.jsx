@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
   ArrowUpRight,
-  BriefcaseBusiness,
   CalendarDays,
   Check,
   ChevronDown,
@@ -164,6 +163,97 @@ function ProjectCard({ project }) {
         </div>
       </div>
     </article>
+  );
+}
+
+function CareerSection() {
+  const [activeTab, setActiveTab] = useState('experience');
+  const tabRefs = useRef({});
+  const tabs = ['experience', 'education'];
+
+  function handleTabKeyDown(event) {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    const currentIndex = tabs.indexOf(activeTab);
+    const nextTab = tabs[(currentIndex + direction + tabs.length) % tabs.length];
+    setActiveTab(nextTab);
+    tabRefs.current[nextTab]?.focus();
+  }
+
+  return (
+    <Section id="pengalaman" title="Pengalaman & Pendidikan" className="career-section">
+      <div className="career-tabs" role="tablist" aria-label="Pengalaman dan pendidikan" onKeyDown={handleTabKeyDown}>
+        <button
+          ref={(element) => { tabRefs.current.experience = element; }}
+          id="experience-tab"
+          className="career-tab"
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'experience'}
+          aria-controls="experience-panel"
+          tabIndex={activeTab === 'experience' ? 0 : -1}
+          onClick={() => setActiveTab('experience')}
+        >
+          Pengalaman
+        </button>
+        <button
+          ref={(element) => { tabRefs.current.education = element; }}
+          id="education-tab"
+          className="career-tab"
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'education'}
+          aria-controls="education-panel"
+          tabIndex={activeTab === 'education' ? 0 : -1}
+          onClick={() => setActiveTab('education')}
+        >
+          Pendidikan
+        </button>
+      </div>
+
+      {activeTab === 'experience' ? (
+        <div id="experience-panel" className="career-panel" role="tabpanel" aria-labelledby="experience-tab" tabIndex={0}>
+          <article className="career-entry">
+            <div className="career-logo-frame">
+              <img className="career-logo-image" src="/images/educa-studio.png" alt="Logo Educa Studio" width="64" height="64" />
+            </div>
+            <div className="career-entry-copy">
+              <div className="career-entry-heading">
+                <h3>{experience.company}</h3>
+                <p className="career-period"><CalendarDays size={14} aria-hidden="true" />{experience.period}</p>
+              </div>
+              <p className="career-entry-subtitle">{experience.role}</p>
+              <p className="career-entry-description">{experience.description}</p>
+            </div>
+          </article>
+        </div>
+      ) : (
+        <div id="education-panel" className="career-panel career-education-list" role="tabpanel" aria-labelledby="education-tab" tabIndex={0}>
+          {education.map((item) => (
+            <article className="career-entry" key={item.institution}>
+              <div className="career-logo-frame">
+                <img
+                  className={`career-logo-image ${item.logoClass ?? ''}`}
+                  src={item.logo}
+                  alt={`Logo ${item.institution}`}
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
+              </div>
+              <div className="career-entry-copy">
+                <div className="career-entry-heading">
+                  <h3>{item.institution}</h3>
+                  <p className="career-period"><CalendarDays size={14} aria-hidden="true" />{item.period}</p>
+                </div>
+                <p className="career-entry-subtitle">{item.program}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </Section>
   );
 }
 
@@ -382,16 +472,7 @@ export default function App() {
           <HeroTerminal />
         </section>
 
-        <Section id="pengalaman" title="Pengalaman">
-          <article className="experience-entry">
-            <div className="experience-heading">
-              <h3>{experience.company}</h3>
-              <p className="experience-period"><CalendarDays size={14} aria-hidden="true" />{experience.period}</p>
-            </div>
-            <p className="experience-role"><BriefcaseBusiness size={15} aria-hidden="true" />{experience.role}</p>
-            <p className="experience-description">{experience.description}</p>
-          </article>
-        </Section>
+        <CareerSection />
 
         <Section id="tech-stack" title="Tech Stack">
           <ul className="tech-grid">
@@ -423,20 +504,6 @@ export default function App() {
         >
           <div id="project-list" className="project-list">
             {visibleProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
-          </div>
-        </Section>
-
-        <Section id="pendidikan" title="Pendidikan">
-          <div className="education-list">
-            {education.map((item) => (
-              <article className="education-entry" key={item.institution}>
-                <div className="education-heading">
-                  <h3>{item.institution}</h3>
-                  <p>{item.period}</p>
-                </div>
-                <p>{item.program}</p>
-              </article>
-            ))}
           </div>
         </Section>
 
