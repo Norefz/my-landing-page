@@ -73,14 +73,10 @@ function Section({ id, title, children, className = '', action = null }) {
     <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
       <div className="section-windowbar" aria-hidden="true">
         <div className="section-terminal-location">
-          <span className="pacman-mark" />
+          <PacmanMark />
           <code>~/portfolio/{id}</code>
         </div>
-        <div className="window-controls">
-          <span className="window-control window-control-close" />
-          <span className="window-control window-control-minimize" />
-          <span className="window-control window-control-expand" />
-        </div>
+        <WindowControls />
       </div>
       <div className="section-body">
         <div className="section-heading">
@@ -93,13 +89,31 @@ function Section({ id, title, children, className = '', action = null }) {
   );
 }
 
+function PacmanMark() {
+  return (
+    <svg className="pacman-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 7.07 2.93L12 12l7.07-7.07A9.97 9.97 0 0 0 12 2Z" />
+    </svg>
+  );
+}
+
+function WindowControls() {
+  return (
+    <div className="window-controls" aria-hidden="true">
+      <span className="window-control window-control-close" />
+      <span className="window-control window-control-minimize" />
+      <span className="window-control window-control-expand" />
+    </div>
+  );
+}
+
 function HeroTerminal() {
   return (
     <aside className="hero-terminal" aria-label="Erlan’s profile summary">
       <div className="terminal-windowbar">
-        <span className="window-led" aria-hidden="true" />
+        <PacmanMark />
         <code>~/portfolio/overview</code>
-        <span className="terminal-state"><span aria-hidden="true" />active</span>
+        <WindowControls />
       </div>
       <pre className="terminal-output"><code><span className="prompt">$</span> whoami{'\n'}<strong>Erlangga Bintang Pratama</strong>{'\n\n'}<span className="prompt">$</span> role{'\n'}Software Engineer{'\n\n'}<span className="prompt">$</span> location{'\n'}Salatiga, Indonesia</code></pre>
     </aside>
@@ -113,9 +127,10 @@ function ProjectCard({ project }) {
     <article className="project-window">
       <div className="project-windowbar">
         <div className="project-window-title">
-          <span className="window-led" aria-hidden="true" />
+          <PacmanMark />
           <code>~/projects/{project.windowLabel}</code>
         </div>
+        <WindowControls />
       </div>
       <div className="project-row">
         <div className="project-visual">
