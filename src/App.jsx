@@ -233,7 +233,7 @@ function CareerSection() {
         <div id="experience-panel" className="career-panel" role="tabpanel" aria-labelledby="experience-tab" tabIndex={0}>
           <article className="career-entry">
             <div className="career-logo-frame">
-              <img className="career-logo-image" src="/images/educa-studio.png" alt="Educa Studio logo" width="64" height="64" />
+              <img className="career-logo-image" src="/images/educa-studio.webp" alt="Educa Studio logo" width="64" height="64" />
             </div>
             <div className="career-entry-copy">
               <div className="career-entry-heading">

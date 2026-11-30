@@ -21,7 +21,7 @@ export const profile = {
   introduction:
     'I’m Erlan, an Informatics Engineering student at UKSW who enjoys building the systems behind applications. I’ve integrated payments for a point-of-sale app and automated subscription updates in a fitness app after successful payments.',
   cvPath: '/CV-Erlangga-Bintang-Pratama.pdf',
-  cvImagePath: '/CV-Erlangga-Bintang-Pratama.png',
+  cvImagePath: '/CV-Erlangga-Bintang-Pratama.webp',
   links: [
     { label: 'GitHub', href: 'https://github.com/Norefz', kind: 'github' },
     {
@@ -65,8 +65,8 @@ export const projects = [
     stack: ['Python', 'Flask', 'MongoDB', 'JavaScript', 'Webix'],
     repository: 'https://github.com/Norefz/ritely-pos',
     liveUrl: 'https://ritely-pos.vercel.app',
-    image: '',
-    imageAlt: 'Ritely POS cashier screen showing products in the cart',
+    image: '/images/ritely-pos-login.webp',
+    imageAlt: 'Ritely POS login page with store management features',
   },
   {
     name: 'Planet Fitness',
@@ -86,13 +86,13 @@ export const education = [
     institution: 'Universitas Kristen Satya Wacana',
     period: '2024–present',
     program: 'Bachelor of Informatics Engineering · Faculty of Information Technology',
-    logo: '/images/uksw.png',
+    logo: '/images/uksw.webp',
     logoClass: 'career-logo-image--uksw',
   },
   {
     institution: 'SMK Negeri 1 Tengaran',
     period: '2020–2023',
     program: 'Software Engineering',
-    logo: '/images/smkn-tengaran.jpg',
+    logo: '/images/smkn-tengaran.webp',
   },
 ];

@@ -24,7 +24,7 @@ npm test
 
 ## CV
 
-CV final ada di `img project/CV.png`. Versi yang ditampilkan dan diunduh ada di `public/CV-Erlangga-Bintang-Pratama.pdf`; sumber gambar untuk memperbarui PDF berada di `public/CV-Erlangga-Bintang-Pratama.png`. Untuk mengganti dokumen, perbarui kedua file tersebut dan `cvPath` / `cvImagePath` di `src/data.js` bila nama file berubah.
+CV final ada di `img project/CV.png`. Dokumen yang dibuka dan diunduh ada di `public/CV-Erlangga-Bintang-Pratama.pdf`, sedangkan pratinjau halaman menggunakan `public/CV-Erlangga-Bintang-Pratama.webp`. Saat mengganti CV, perbarui PDF dan pratinjau WebP serta `cvPath` / `cvImagePath` di `src/data.js` bila nama file berubah.
 
 ## Memperbarui projek
 
