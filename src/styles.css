@@ -91,14 +91,14 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .section-windowbar { min-height: 40px; justify-content: space-between; }
 .section-terminal-location, .project-window-title { display: flex; min-width: 0; align-items: center; gap: 0.55rem; }
 .section-terminal-location code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pacman-mark { display: block; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; fill: #ffcc05; }
+.pacman-mark { display: block; width: 1.35rem; height: 1.35rem; flex: 0 0 auto; color: #ffcc05; }
 .window-controls { display: flex; flex: 0 0 auto; align-items: center; gap: 0.38rem; }
 .window-control { display: block; width: 0.7rem; height: 0.7rem; border: 1px solid rgb(0 0 0 / 20%); border-radius: 50%; }
 .window-control-close { background: #ff6259; }
 .window-control-minimize { background: #ffc04d; }
 .window-control-expand { background: #35c96b; }
 .hero-terminal .terminal-windowbar { position: relative; }
-.hero-terminal .terminal-windowbar > .pacman-mark { width: 1.2rem; height: 1.2rem; }
+.hero-terminal .terminal-windowbar > .pacman-mark { width: 1.35rem; height: 1.35rem; }
 .hero-terminal .terminal-windowbar > code { position: absolute; left: 50%; max-width: calc(100% - 7rem); overflow: hidden; text-overflow: ellipsis; transform: translateX(-50%); white-space: nowrap; }
 .section-body { padding: 1.35rem 1.55rem 1.55rem; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }

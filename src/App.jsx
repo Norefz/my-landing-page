@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ImPacman } from 'react-icons/im';
 import {
   ArrowDownToLine,
   ArrowUpRight,
@@ -90,11 +91,7 @@ function Section({ id, title, children, className = '', action = null }) {
 }
 
 function PacmanMark() {
-  return (
-    <svg className="pacman-mark" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2a10 10 0 1 0 7.07 2.93L12 12l7.07-7.07A9.97 9.97 0 0 0 12 2Z" />
-    </svg>
-  );
+  return <ImPacman className="pacman-mark" aria-hidden="true" />;
 }
 
 function WindowControls() {
