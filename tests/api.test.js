@@ -44,11 +44,32 @@ test('GitHub activity returns the full account contribution calendar and caches 
 
   globalThis.fetch = async (url, options) => {
     requests.push({ url, options });
-    const payload = JSON.parse(options.body);
-    assert.match(payload.query, /contributionCalendar/);
-    assert.equal(payload.variables.login, 'Norefz');
-    assert.ok(payload.variables.from);
-    assert.ok(payload.variables.to);
+    if (url === 'https://api.github.com/graphql') {
+      const payload = JSON.parse(options.body);
+      assert.match(payload.query, /contributionCalendar/);
+      assert.doesNotMatch(payload.query, /search\(/);
+      assert.equal(payload.variables.login, 'Norefz');
+      assert.ok(payload.variables.from);
+      assert.ok(payload.variables.to);
+      return new Response(JSON.stringify({
+        data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(42, 3) } } },
+      }), { status: 200 });
+    }
+    if (url.includes('/search/commits?')) {
+      assert.match(url, /author%3ANorefz/);
+      assert.match(url, /sort=committer-date&order=desc/);
+      assert.equal(options.headers.Authorization, 'Bearer mock-github-token');
+      return new Response(JSON.stringify({ items: [{
+        sha: 'abc123',
+        url: 'https://api.github.com/repos/Norefz/site/commits/abc123',
+        html_url: 'https://github.com/Norefz/site/commit/abc123',
+        commit: { message: 'Add recent commit card\n\nDetails', author: { date: '2026-11-30T12:00:00Z' } },
+        repository: { name: 'site' },
+      }] }), { status: 200 });
+    }
+    if (url.includes('/repos/')) {
+      return new Response(JSON.stringify({ stats: { additions: 25, deletions: 4 } }), { status: 200 });
+    }
     return new Response(JSON.stringify({
       data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(42, 3) } } },
     }), { status: 200 });
@@ -59,6 +80,10 @@ test('GitHub activity returns the full account contribution calendar and caches 
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.total, 42);
   assert.equal(res.body.weeks[0].contributionDays[0].contributionCount, 3);
+  assert.equal(res.body.recentCommits[0].repository, 'site');
+  assert.equal(res.body.recentCommits[0].additions, 25);
+  assert.equal(res.body.recentCommits[0].deletions, 4);
+  assert.equal(res.body.recentCommitsStatus, 'ok');
   assert.equal(requests[0].url, 'https://api.github.com/graphql');
   assert.equal(requests[0].options.headers.Authorization, 'Bearer mock-github-token');
 
@@ -98,9 +123,14 @@ test('successful GitHub API responses with no contributions report zero', async 
   setGithubToken(context);
   const originalFetch = globalThis.fetch;
   context.after(() => { globalThis.fetch = originalFetch; clearGithubActivityCache(); });
-  globalThis.fetch = async () => new Response(JSON.stringify({
-    data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(0, 0) } } },
-  }), { status: 200 });
+  globalThis.fetch = async (url) => {
+    if (url === 'https://api.github.com/graphql') {
+      return new Response(JSON.stringify({
+        data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(0, 0) } } },
+      }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ items: [] }), { status: 200 });
+  };
 
   const res = createResponse();
   await githubActivity({ method: 'GET' }, res);
@@ -108,6 +138,30 @@ test('successful GitHub API responses with no contributions report zero', async 
   assert.equal(res.body.status, 'ok');
   assert.equal(res.body.total, 0);
   assert.equal(res.body.weeks[0].contributionDays[0].contributionCount, 0);
+  assert.deepEqual(res.body.recentCommits, []);
+  assert.equal(res.body.recentCommitsStatus, 'ok');
+});
+
+test('recent commit API failure does not discard a valid contribution calendar', async (context) => {
+  clearGithubActivityCache();
+  setGithubToken(context);
+  const originalFetch = globalThis.fetch;
+  context.after(() => { globalThis.fetch = originalFetch; clearGithubActivityCache(); });
+  globalThis.fetch = async (url) => {
+    if (url === 'https://api.github.com/graphql') {
+      return new Response(JSON.stringify({
+        data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(5, 1) } } },
+      }), { status: 200 });
+    }
+    return new Response('Unavailable', { status: 503 });
+  };
+
+  const res = createResponse();
+  await githubActivity({ method: 'GET' }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.total, 5);
+  assert.equal(res.body.recentCommitsStatus, 'error');
+  assert.deepEqual(res.body.recentCommits, []);
 });
 
 test('contact validates fields and reports missing email configuration', async (context) => {

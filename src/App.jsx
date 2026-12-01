@@ -12,6 +12,7 @@ import {
   FileText,
   Globe2,
   Github,
+  GitCommitHorizontal,
   Linkedin,
   Mail,
   MapPin,
@@ -342,6 +343,56 @@ function formatCalendarDate(date) {
   return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 }
 
+function formatCommitDate(date) {
+  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date));
+}
+
+function RecentCommits({ commits, status }) {
+  return (
+    <section className="recent-commits" aria-labelledby="recent-commits-title">
+      <div className="recent-commits-heading">
+        <h3 id="recent-commits-title"><GitCommitHorizontal size={16} aria-hidden="true" />Recent Commits</h3>
+        <span>Across your repositories</span>
+      </div>
+      {status === 'error' ? (
+        <p className="activity-state">Recent commits are currently unavailable. <ExternalProfileLink /></p>
+      ) : commits.length > 0 ? (
+        <ul className="recent-commit-list">
+          {commits.map((commit) => (
+            <li className="recent-commit" key={commit.sha}>
+              <div className="recent-commit-main">
+                <a className="recent-commit-message" href={commit.url} target="_blank" rel="noopener noreferrer">
+                  {commit.message}
+                </a>
+                <span className="recent-commit-repo">{commit.repository}</span>
+              </div>
+              <div className="recent-commit-meta">
+                <time dateTime={commit.date}>{formatCommitDate(commit.date)}</time>
+                {Number.isInteger(commit.additions) && Number.isInteger(commit.deletions) && (
+                  <span className="recent-commit-stats" aria-label={`${commit.additions} additions and ${commit.deletions} deletions`}>
+                    <span className="recent-commit-additions">+{commit.additions}</span>
+                    <span className="recent-commit-deletions">−{commit.deletions}</span>
+                  </span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="activity-state">No recent commits were found.</p>
+      )}
+      <div className="recent-commits-footer">
+        <a className="recent-commits-link" href="https://github.com/search?q=author%3ANorefz&type=commits" target="_blank" rel="noopener noreferrer">
+          View on GitHub <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <span className="recent-commit-spectrum" aria-hidden="true">
+          <span /><span /><span /><span /><span /><span /><span />
+        </span>
+      </div>
+    </section>
+  );
+}
+
 function GithubActivity() {
   const [activity, setActivity] = useState({ state: 'loading', data: null, code: '' });
 
@@ -381,6 +432,7 @@ function GithubActivity() {
             <span>contributions in the last year</span>
           </p>
           <ContributionCalendar calendar={activity.data} />
+          <RecentCommits commits={activity.data.recentCommits} status={activity.data.recentCommitsStatus} />
           {activity.data.total === 0 && <p className="activity-state">No contributions were recorded during this period. <ExternalProfileLink /></p>}
         </>
       )}

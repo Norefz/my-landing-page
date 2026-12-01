@@ -21,6 +21,45 @@ const CONTRIBUTION_QUERY = `
   }
 `;
 
+async function getRecentCommits(token) {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token}`,
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  const response = await fetch('https://api.github.com/search/commits?q=author%3ANorefz&sort=committer-date&order=desc&per_page=3', {
+    headers,
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!response.ok) throw new Error(`GitHub commit search returned ${response.status}`);
+  const result = await response.json();
+  if (!Array.isArray(result.items)) throw new Error('GitHub commit search results were missing');
+
+  return Promise.all(result.items.map(async (item) => {
+    let additions = null;
+    let deletions = null;
+    try {
+      const detailResponse = await fetch(item.url, { headers, signal: AbortSignal.timeout(9000) });
+      if (detailResponse.ok) {
+        const detail = await detailResponse.json();
+        additions = detail.stats?.additions ?? null;
+        deletions = detail.stats?.deletions ?? null;
+      }
+    } catch {
+      // Commit title, repository, date and link are enough if stats are unavailable.
+    }
+    return {
+      sha: item.sha,
+      message: item.commit?.message?.split('\n')[0] ?? 'Untitled commit',
+      date: item.commit?.author?.date ?? item.commit?.committer?.date,
+      url: item.html_url,
+      additions,
+      deletions,
+      repository: item.repository?.name ?? 'repository',
+    };
+  }));
+}
+
 async function getActivity(token) {
   const to = new Date();
   const from = new Date(to.getTime() - 365 * 24 * 60 * 60 * 1000);
@@ -41,11 +80,22 @@ async function getActivity(token) {
 
   if (!response.ok) throw new Error(`GitHub GraphQL API returned ${response.status}`);
   const result = await response.json();
-  if (result.errors?.length) throw new Error(`GitHub GraphQL returned ${result.errors.length} error(s)`);
+  if (result.errors?.length) {
+    console.error('GitHub GraphQL query errors:', result.errors.map(({ message, path }) => ({ message, path })));
+    throw new Error(`GitHub GraphQL returned ${result.errors.length} error(s)`);
+  }
 
   const calendar = result.data?.user?.contributionsCollection?.contributionCalendar;
   if (!calendar || !Array.isArray(calendar.weeks) || !Array.isArray(calendar.months)) {
     throw new Error('GitHub contribution calendar was missing from the response');
+  }
+  let recentCommits = [];
+  let recentCommitsStatus = 'ok';
+  try {
+    recentCommits = await getRecentCommits(token);
+  } catch (error) {
+    recentCommitsStatus = 'error';
+    console.error('GitHub recent commits request failed:', error);
   }
 
   return {
@@ -61,6 +111,8 @@ async function getActivity(token) {
         contributionLevel,
       })),
     })),
+    recentCommitsStatus,
+    recentCommits,
   };
 }
 
