@@ -165,7 +165,7 @@ h1 { max-width: 18ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .text-link { gap: 0.25rem; color: var(--accent); font-size: 0.88rem; text-decoration: none; }
 .project-repo { margin: -0.2rem -0.45rem -0.2rem auto; }
 
-.commit-total { display: inline-flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.8rem; color: #d3d8e1; font-size: 0.93rem; }
+.commit-total { display: flex; width: 100%; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.6rem; margin: 0 0 0.8rem; color: #d3d8e1; font-size: 0.93rem; text-align: center; }
 .commit-number { color: var(--accent); font-size: 2rem; font-variant-numeric: tabular-nums; font-weight: 720; letter-spacing: -0.045em; line-height: 1; }
 .contribution-calendar { display: grid; gap: 0.6rem; }
 .contribution-scroll { max-width: 100%; overflow-x: auto; padding: 0.25rem 0 0.45rem; scrollbar-color: #465468 #171b21; scrollbar-width: thin; }
