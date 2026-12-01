@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { ImPacman } from 'react-icons/im';
+import { SiHyprland, SiOpenjdk, SiOpencv, SiUltralytics, SiZsh } from 'react-icons/si';
 import {
+  ArrowLeft,
   ArrowDownToLine,
   ArrowUpRight,
   CalendarDays,
   Check,
-  ChevronDown,
-  ChevronUp,
   Code2,
   ExternalLink,
   FileText,
@@ -18,7 +18,7 @@ import {
   Mail,
   X,
 } from 'lucide-react';
-import { education, experience, profile, projects, technologies } from './data.js';
+import { allProjects, archiveProjects, education, experience, profile, projects, technologies } from './data.js';
 
 const iconForProfileLink = {
   github: Github,
@@ -26,7 +26,14 @@ const iconForProfileLink = {
   email: Mail,
 };
 const technologyByName = Object.fromEntries(
-  technologies.map(({ name, Icon, color }) => [name, { Icon, color }]),
+  [
+    ...technologies,
+    { name: 'Hyprland', Icon: SiHyprland, color: '#00a4ff' },
+    { name: 'Zsh', Icon: SiZsh, color: '#f0f6fc' },
+    { name: 'Java', Icon: SiOpenjdk, color: '#e76f00' },
+    { name: 'YOLO11', Icon: SiUltralytics, color: '#8b5cf6' },
+    { name: 'OpenCV', Icon: SiOpencv, color: '#5c3ee8' },
+  ].map(({ name, Icon, color }) => [name, { Icon, color }]),
 );
 
 function Dialog({ open, titleId, onClose, initialFocusRef, className = '', preventLenis = false, children }) {
@@ -106,6 +113,57 @@ function WindowControls() {
   );
 }
 
+function PortfolioNavigation({ archive = false }) {
+  const navRef = useRef(null);
+  const links = archive
+    ? [
+        { label: 'Home', href: '/#profile' },
+        { label: 'Experience', href: '/#experience-education' },
+        { label: 'Projects', href: '#all-projects' },
+        { label: 'Contact Me', href: '/#contact' },
+      ]
+    : [
+        { label: 'Home', href: '#profile' },
+        { label: 'Experience', href: '#experience-education' },
+        { label: 'Projects', href: '#projects' },
+        { label: 'Contact Me', href: '#contact' },
+      ];
+
+  function moveIndicator(target) {
+    const nav = navRef.current;
+    const link = target.closest('a');
+    if (!nav || !link || !nav.contains(link)) return;
+
+    const navLeft = nav.getBoundingClientRect().left;
+    const linkRect = link.getBoundingClientRect();
+    nav.style.setProperty('--nav-indicator-x', `${linkRect.left - navLeft}px`);
+    nav.style.setProperty('--nav-indicator-width', `${linkRect.width}px`);
+    nav.style.setProperty('--nav-indicator-opacity', '1');
+  }
+
+  function hideIndicator() {
+    navRef.current?.style.setProperty('--nav-indicator-opacity', '0');
+  }
+
+  return (
+    <header className="waybar">
+      <nav
+        ref={navRef}
+        className="workspace-nav"
+        aria-label="Portfolio section navigation"
+        onPointerOver={(event) => moveIndicator(event.target)}
+        onPointerLeave={hideIndicator}
+        onFocus={(event) => moveIndicator(event.target)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) hideIndicator();
+        }}
+      >
+        {links.map(({ label, href }) => <a key={label} href={href}>{label}</a>)}
+      </nav>
+    </header>
+  );
+}
+
 function HeroTerminal() {
   return (
     <aside className="hero-terminal" aria-label="Erlan’s profile summary">
@@ -182,6 +240,74 @@ function ProjectCard({ project }) {
         </div>
       </div>
     </article>
+  );
+}
+
+function ArchiveProjectCard({ project }) {
+  return (
+    <article className="archive-project-card project-window">
+      <div className="project-windowbar">
+        <div className="project-window-title">
+          <PacmanMark />
+          <code>~/projects/{project.windowLabel}</code>
+        </div>
+        <WindowControls />
+      </div>
+      <div className="archive-project-content">
+        <div className="archive-project-heading">
+          <span className="archive-project-mark"><Code2 size={21} aria-hidden="true" /></span>
+          <h3>{project.name}</h3>
+        </div>
+        <p className="project-description">{project.description}</p>
+        <ul className="project-stack" aria-label={`${project.name} technologies and tools`}>
+          {project.stack.map((technology) => {
+            const stackTechnology = technologyByName[technology];
+            const StackIcon = stackTechnology?.Icon ?? Code2;
+            return (
+              <li key={technology}>
+                <StackIcon style={{ color: stackTechnology?.color ?? '#b8c0cc' }} aria-hidden="true" />
+                <span>{technology}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="project-actions">
+          <a
+            className="project-action"
+            href={project.repository}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.name} repository`}
+          >
+            <Github size={14} aria-hidden="true" /> Source
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectsArchivePage() {
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to main content</a>
+      <PortfolioNavigation archive />
+      <main id="main" className="page-shell archive-shell">
+        <div className="archive-topbar">
+          <a className="text-link" href="/#projects"><ArrowLeft size={15} aria-hidden="true" /> Back to portfolio</a>
+        </div>
+        <Section id="all-projects" title="All Projects" className="archive-section">
+          <p className="section-intro">A collection of applications, tools, and experiments I’ve built.</p>
+          <div className="archive-project-grid">
+            {allProjects.map((project) => <ArchiveProjectCard key={project.name} project={project} />)}
+          </div>
+        </Section>
+        <footer className="page-footer">
+          <p className="footer-credit">© {new Date().getFullYear()} <span aria-hidden="true">·</span> {profile.name}</p>
+          <a className="text-link" href="/#projects">Back to portfolio <ArrowLeft size={14} aria-hidden="true" /></a>
+        </footer>
+      </main>
+    </>
   );
 }
 
@@ -616,9 +742,7 @@ function CvDialog({ open, onClose }) {
 export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [showAllProjects, setShowAllProjects] = useState(false);
-  const navRef = useRef(null);
-  const visibleProjects = showAllProjects ? projects : projects.slice(0, 4);
+  const isProjectsArchive = new URLSearchParams(window.location.search).get('page') === 'projects';
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -632,43 +756,12 @@ export default function App() {
     return () => lenis.destroy();
   }, []);
 
-  function moveNavIndicator(target) {
-    const nav = navRef.current;
-    const link = target.closest('a');
-    if (!nav || !link || !nav.contains(link)) return;
-
-    const navLeft = nav.getBoundingClientRect().left;
-    const linkRect = link.getBoundingClientRect();
-    nav.style.setProperty('--nav-indicator-x', `${linkRect.left - navLeft}px`);
-    nav.style.setProperty('--nav-indicator-width', `${linkRect.width}px`);
-    nav.style.setProperty('--nav-indicator-opacity', '1');
-  }
-
-  function hideNavIndicator() {
-    navRef.current?.style.setProperty('--nav-indicator-opacity', '0');
-  }
+  if (isProjectsArchive) return <ProjectsArchivePage />;
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
-      <header className="waybar">
-        <nav
-          ref={navRef}
-          className="workspace-nav"
-          aria-label="Portfolio section navigation"
-          onPointerOver={(event) => moveNavIndicator(event.target)}
-          onPointerLeave={hideNavIndicator}
-          onFocus={(event) => moveNavIndicator(event.target)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) hideNavIndicator();
-          }}
-        >
-          <a href="#profile">Home</a>
-          <a href="#experience-education">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact Me</a>
-        </nav>
-      </header>
+      <PortfolioNavigation />
       <main id="main" className="page-shell">
         <section id="profile" className="profile-section" aria-labelledby="profile-name">
           <div className="profile-content">
@@ -714,21 +807,14 @@ export default function App() {
           id="projects"
           title="Projects"
           className="projects-section"
-          action={projects.length > 4 && (
-            <button
-              className="project-more"
-              type="button"
-              aria-expanded={showAllProjects}
-              aria-controls="project-list"
-              onClick={() => setShowAllProjects((shown) => !shown)}
-            >
-              {showAllProjects ? 'Show fewer projects' : 'View more projects'}
-              {showAllProjects ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
-            </button>
+          action={archiveProjects.length > 0 && (
+            <a className="project-more" href="/?page=projects">
+              View more projects <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           )}
         >
           <div id="project-list" className="project-list">
-            {visibleProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
+            {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
           </div>
         </Section>
 

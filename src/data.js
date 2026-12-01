@@ -81,6 +81,35 @@ export const projects = [
   },
 ];
 
+export const archiveProjects = [
+  {
+    name: 'Hyprdots',
+    windowLabel: 'Hyprdots',
+    description:
+      'A personal Linux desktop setup built around Hyprland, with Waybar, SwayNC, Rofi, Kitty, and supporting utilities.',
+    stack: ['Hyprland', 'Waybar', 'SwayNC', 'Rofi', 'Kitty', 'Zsh'],
+    repository: 'https://github.com/Norefz/Hyprdots',
+  },
+  {
+    name: 'Flood Object Detection YOLO11',
+    windowLabel: 'flood-object-detection-yolo11',
+    description:
+      'A Flask web app for detecting objects in flood photos and videos with YOLO11, including image enhancement, region counting, and detection reports.',
+    stack: ['Python', 'Flask', 'YOLO11', 'OpenCV'],
+    repository: 'https://github.com/Norefz/flood-object-detection-yolo11',
+  },
+  {
+    name: 'Snake Game',
+    windowLabel: 'Snakes',
+    description:
+      'A desktop Snake game built with Java Swing, featuring a start menu, background music, and sound effects.',
+    stack: ['Java', 'Swing'],
+    repository: 'https://github.com/Norefz/Snakes',
+  },
+];
+
+export const allProjects = [...projects, ...archiveProjects];
+
 export const education = [
   {
     institution: 'Universitas Kristen Satya Wacana',
