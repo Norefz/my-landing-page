@@ -15,7 +15,6 @@ import {
   GitCommitHorizontal,
   Linkedin,
   Mail,
-  MapPin,
   X,
 } from 'lucide-react';
 import { education, experience, profile, projects, technologies } from './data.js';
@@ -646,8 +645,24 @@ export default function App() {
         </Section>
 
         <footer className="page-footer">
-          <span>Erlangga Bintang Pratama</span>
-          <span><MapPin size={13} aria-hidden="true" /> Salatiga</span>
+          <p className="footer-credit">© {new Date().getFullYear()} <span aria-hidden="true">·</span> {profile.name}</p>
+          <nav className="footer-socials" aria-label="Social links">
+            {profile.links.map(({ label, href, kind }) => {
+              const Icon = iconForProfileLink[kind];
+              const isExternal = href.startsWith('https://');
+              return (
+                <a
+                  key={kind}
+                  href={href}
+                  aria-label={label === 'Email' ? 'Email Erlangga' : `Open ${label} profile`}
+                  title={label}
+                  {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </nav>
         </footer>
       </main>
       <CvDialog open={cvOpen} onClose={() => setCvOpen(false)} />
