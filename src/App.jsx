@@ -635,7 +635,6 @@ export default function App() {
         <Section id="contact" title="Contact Me" className="contact-section">
           <div className="contact-row">
             <div>
-              <p>Interested in discussing an internship opportunity or one of my projects?</p>
               <a className="contact-email" href="mailto:erlanggapratama.dev@gmail.com">erlanggapratama.dev@gmail.com</a>
             </div>
             <button className="button button-primary" type="button" onClick={() => setContactOpen(true)}>

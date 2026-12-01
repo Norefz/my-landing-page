@@ -207,7 +207,6 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .contact-section .section-windowbar code { color: #101216; }
 .contact-section .section-title { color: #101216; }
 .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-.contact-row p { margin: 0 0 0.25rem; color: #101216; font-size: 1.03rem; font-weight: 540; }
 .contact-email { color: #101216; font-size: 0.92rem; text-decoration-color: #344a6b; text-underline-offset: 0.2rem; }
 .contact-email:hover { color: #253a58; }
 .contact-section .button-primary { background: #101216; color: #f3f4f6; }
