@@ -4,6 +4,7 @@ import {
   SiGithub,
   SiJavascript,
   SiLaravel,
+  SiLinux,
   SiMongodb,
   SiMysql,
   SiPhp,
@@ -11,7 +12,6 @@ import {
   SiRailway,
   SiReact,
   SiVercel,
-  SiVite,
 } from 'react-icons/si';
 
 export const profile = {
@@ -49,9 +49,9 @@ export const technologies = [
   { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
   { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E' },
   { name: 'React', Icon: SiReact, color: '#61DAFB' },
-  { name: 'Vite', Icon: SiVite, color: '#A78BFA' },
   { name: 'Git', Icon: SiGit, color: '#F05032' },
   { name: 'GitHub', Icon: SiGithub, color: '#F0F6FC' },
+  { name: 'Linux', Icon: SiLinux, color: '#FCC624' },
   { name: 'Vercel', Icon: SiVercel, color: '#F0F6FC' },
   { name: 'Railway', Icon: SiRailway, color: '#A78BFA' },
 ];
