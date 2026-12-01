@@ -554,13 +554,40 @@ export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const navRef = useRef(null);
   const visibleProjects = showAllProjects ? projects : projects.slice(0, 4);
+
+  function moveNavIndicator(target) {
+    const nav = navRef.current;
+    const link = target.closest('a');
+    if (!nav || !link || !nav.contains(link)) return;
+
+    const navLeft = nav.getBoundingClientRect().left;
+    const linkRect = link.getBoundingClientRect();
+    nav.style.setProperty('--nav-indicator-x', `${linkRect.left - navLeft}px`);
+    nav.style.setProperty('--nav-indicator-width', `${linkRect.width}px`);
+    nav.style.setProperty('--nav-indicator-opacity', '1');
+  }
+
+  function hideNavIndicator() {
+    navRef.current?.style.setProperty('--nav-indicator-opacity', '0');
+  }
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
       <header className="waybar">
-        <nav className="workspace-nav" aria-label="Portfolio section navigation">
+        <nav
+          ref={navRef}
+          className="workspace-nav"
+          aria-label="Portfolio section navigation"
+          onPointerOver={(event) => moveNavIndicator(event.target)}
+          onPointerLeave={hideNavIndicator}
+          onFocus={(event) => moveNavIndicator(event.target)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) hideNavIndicator();
+          }}
+        >
           <a href="#profile">Home</a>
           <a href="#experience-education">Experience</a>
           <a href="#projects">Projects</a>

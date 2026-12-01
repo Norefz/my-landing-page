@@ -59,9 +59,9 @@ button { color: inherit; }
   align-items: center; justify-content: center; margin: 0; padding: 0.32rem; transform: translateX(-50%);
   border: 1px solid #30353e; border-radius: 999px; background: rgb(16 18 22 / 92%); backdrop-filter: blur(12px);
 }
-.workspace-nav { display: flex; align-items: center; gap: 0.15rem; }
-.workspace-nav a { min-height: 2.25rem; padding: 0.48rem 0.95rem; border-radius: 999px; color: #d3d7df; font-size: 0.9rem; text-decoration: none; transition: background-color 140ms ease, color 140ms ease; }
-.workspace-nav a:hover, .workspace-nav a:focus-visible { background: #2b323d; color: var(--accent); }
+.workspace-nav { position: relative; display: flex; align-items: center; gap: 0.15rem; }
+.workspace-nav::before { position: absolute; z-index: 0; top: 0; left: 0; width: var(--nav-indicator-width, 0px); height: 100%; transform: translateX(var(--nav-indicator-x, 0px)); border-radius: 999px; background: #2b323d; content: ''; opacity: var(--nav-indicator-opacity, 0); pointer-events: none; transition: transform 280ms cubic-bezier(0.2, 0, 0, 1), width 280ms cubic-bezier(0.2, 0, 0, 1), opacity 120ms ease; }
+.workspace-nav a { position: relative; z-index: 1; min-height: 2.25rem; padding: 0.48rem 0.95rem; border-radius: 999px; color: #d3d7df; font-size: 0.9rem; text-decoration: none; }
 
 .page-shell { width: min(var(--page-width), calc(100% - 2 * var(--page-gutter))); margin: 0 auto; padding: 5.4rem 0 2.3rem; }
 .profile-section { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: 2.1rem 0 2.6rem; scroll-margin-top: 6rem; }
