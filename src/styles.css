@@ -1,5 +1,8 @@
-@import "@fontsource-variable/ibm-plex-sans/wght.css";
-@import "@fontsource-variable/fira-code/wght.css";
+@import "@fontsource/jetbrains-mono/latin-300.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-600.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
 @import "tailwindcss";
 
 @theme {
@@ -9,8 +12,8 @@
   --color-ink: #f3f4f6;
   --color-muted: #bec4ce;
   --color-accent: #79adff;
-  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Fira Code Variable", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root {
@@ -64,13 +67,13 @@ button { color: inherit; }
 .profile-section { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: 2.1rem 0 2.6rem; scroll-margin-top: 6rem; }
 .profile-content { min-width: 0; }
 h1, h2, h3, p { margin-top: 0; }
-h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3.2rem); font-weight: 710; letter-spacing: -0.055em; line-height: 1.04; text-wrap: balance; }
+h1 { max-width: 18ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3.2rem); font-weight: 700; letter-spacing: 0; line-height: 1.08; text-wrap: balance; }
 .profile-role { margin: 0; color: #d6dbe4; font-size: 1.08rem; }
 .profile-role span { padding: 0 0.18rem; color: var(--muted); }
-.profile-intro { max-width: 65ch; margin: 1rem 0 1.1rem; color: #d7dae1; font-size: 1rem; line-height: 1.64; }
+.profile-intro { max-width: 65ch; margin: 1rem 0 1.1rem; color: #c1c9d8; font-size: 1rem; font-weight: 300; line-height: 1.72; }
 .profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.85rem; }
 .button, .profile-link, .text-link, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-decoration: none; }
-.button { min-height: 2.65rem; padding: 0.56rem 0.9rem; border: 0; border-radius: 0.62rem; cursor: pointer; font-size: 0.9rem; font-weight: 650; line-height: 1.2; transition: background-color 140ms ease, color 140ms ease; }
+.button { min-height: 2.65rem; padding: 0.56rem 0.9rem; border: 0; border-radius: 0.62rem; cursor: pointer; font-size: 0.9rem; font-weight: 600; line-height: 1.2; transition: background-color 140ms ease, color 140ms ease; }
 .button-primary { background: var(--accent); color: #101216; }
 .button-primary:hover { background: #a3c5ff; }
 .button-secondary { background: #2b323d; color: var(--ink); }
@@ -87,7 +90,7 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .terminal-state { display: inline-flex; align-items: center; gap: 0.4rem; color: #c6cbd4; font-size: 0.78rem; }
 .terminal-state span { width: 0.46rem; height: 0.46rem; background: var(--accent); }
 .terminal-output { overflow-x: auto; margin: 0; padding: 1.15rem 1.3rem 1.3rem; color: #d2d7e0; font-family: var(--font-mono); /* taste-skill-ignore: real terminal output block */ font-size: 0.86rem; line-height: 1.65; white-space: pre-wrap; }
-.terminal-output strong { color: #fff; font-weight: 650; }
+.terminal-output strong { color: #fff; font-weight: 600; }
 .prompt { color: var(--accent); font-weight: 800; }
 
 .section { margin: 1.15rem 0 1.4rem; overflow: hidden; border-radius: 0.9rem; background: var(--panel); scroll-margin-top: 6rem; }
@@ -104,10 +107,10 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .hero-terminal .terminal-windowbar > code { position: absolute; left: 50%; max-width: calc(100% - 7rem); overflow: hidden; text-overflow: ellipsis; transform: translateX(-50%); white-space: nowrap; }
 .section-body { padding: 1.35rem 1.55rem 1.55rem; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.section-title { margin-bottom: 1rem; color: var(--ink); font-size: 1.45rem; font-weight: 680; letter-spacing: -0.03em; line-height: 1.22; text-wrap: balance; }
+.section-title { margin-bottom: 1rem; color: var(--ink); font-size: 1.45rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; text-wrap: balance; }
 .career-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; margin-bottom: 0.85rem; padding: 0.25rem; border-radius: 0.7rem; background: #222832; }
 .career-tab { min-height: 2.55rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 0.92rem; transition: background-color 140ms ease, color 140ms ease; }
-.career-tab[aria-selected="true"] { background: var(--accent); color: #101216; font-weight: 650; }
+.career-tab[aria-selected="true"] { background: var(--accent); color: #101216; font-weight: 600; }
 .career-tab:hover:not([aria-selected="true"]) { background: #2b323d; color: var(--ink); }
 .career-panel { display: grid; gap: 0.5rem; outline: none; }
 .career-education-list { position: relative; gap: 0.8rem; padding: 0; }
@@ -120,18 +123,18 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .career-logo-image--uksw { object-fit: cover; object-position: left center; padding: 0; }
 .career-entry-copy { min-width: 0; }
 .career-entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
-.career-entry-heading h3 { margin: 0; font-size: 1.06rem; font-weight: 650; }
+.career-entry-heading h3 { margin: 0; font-size: 1.06rem; font-weight: 600; }
 .career-period { display: inline-flex; align-items: center; gap: 0.42rem; margin: 0; color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
 .career-period svg { flex: 0 0 auto; color: var(--accent); }
-.career-entry-subtitle { margin: 0.32rem 0 0; color: #d9dde5; font-size: 0.98rem; }
-.career-entry-description { margin: 0.3rem 0 0; color: #c9ced7; font-size: 1rem; }
+.career-entry-subtitle { margin: 0.32rem 0 0; color: #c1c9d8; font-size: 0.98rem; font-weight: 300; }
+.career-entry-description { margin: 0.3rem 0 0; color: #c1c9d8; font-size: 1rem; font-weight: 300; line-height: 1.65; }
 
 .tech-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
 .tech-item { display: flex; min-width: 0; min-height: 5.4rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.48rem; border-radius: 0.62rem; background: var(--panel-raised); color: #e0e3e9; font-size: 0.9rem; line-height: 1.25; text-align: center; transition: background-color 140ms ease, color 140ms ease; }
 .tech-item:hover { background: #2a3441; color: #fff; }
 .tech-icon { width: 1.75rem; height: 1.75rem; }
 
-.section-intro { margin: -0.1rem 0 0.9rem; color: #d2d7e0; font-size: 0.94rem; }
+.section-intro { margin: -0.1rem 0 0.9rem; color: #c1c9d8; font-size: 0.94rem; font-weight: 300; line-height: 1.65; }
 .projects-section .section-body { padding-bottom: 0.7rem; }
 .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0.9rem; }
 .project-window { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border-radius: 0.8rem; background: #20252d; }
@@ -144,8 +147,8 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .image-pending { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem; padding: 1rem; color: #c0c7d2; font-size: 0.9rem; text-align: center; }
 .image-pending svg { color: var(--accent); }
 .project-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 0.15rem 0.3rem 0.3rem; }
-.project-heading-row h3 { margin: 0; font-size: 1.12rem; font-weight: 680; }
-.project-description, .contribution { margin: 0.38rem 0 0; color: #d1d6df; font-size: 1rem; line-height: 1.55; }
+.project-heading-row h3 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+.project-description, .contribution { margin: 0.38rem 0 0; color: #c1c9d8; font-size: 1rem; font-weight: 300; line-height: 1.65; }
 .project-stack { display: flex; flex-wrap: wrap; gap: 0.38rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
 .project-stack li { display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.26rem 0.6rem; border-radius: 999px; background: #303844; color: #e0e5ed; font-size: 0.76rem; line-height: 1.35; }
 .project-stack svg { width: 0.9rem; height: 0.9rem; flex: 0 0 auto; }
@@ -178,7 +181,7 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .contribution-day--highest { background: #79adff; }
 .recent-commits { display: grid; gap: 0.7rem; margin-top: 0.95rem; padding: 0.9rem; border: 1px solid #303742; border-radius: 0.72rem; background: #171b21; }
 .recent-commits-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
-.recent-commits-heading h3 { display: inline-flex; align-items: center; gap: 0.48rem; margin: 0; color: #edf0f5; font-size: 0.95rem; font-weight: 630; }
+.recent-commits-heading h3 { display: inline-flex; align-items: center; gap: 0.48rem; margin: 0; color: #edf0f5; font-size: 0.95rem; font-weight: 600; }
 .recent-commits-heading h3 svg { color: var(--accent); }
 .recent-commits-heading > span { color: #9ea8b7; font-size: 0.75rem; }
 .recent-commit-list { display: grid; gap: 0.42rem; margin: 0; padding: 0; list-style: none; }
@@ -227,11 +230,11 @@ h1 { max-width: 14ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .contact-modal { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 .modal-header, .cv-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; background: #222832; }
 .modal-kicker { margin: 0 0 0.1rem; color: var(--accent); font-size: 0.84rem; }
-.modal-header h2, .cv-title h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.modal-header h2, .cv-title h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
 .icon-button { width: 2.5rem; height: 2.5rem; flex: 0 0 auto; border-radius: 0.55rem; background: #2b323d; color: #e3e7ee; cursor: pointer; }
 .icon-button:hover { background: #37414f; }
 .contact-form { display: grid; gap: 0.48rem; padding: 1rem 1.1rem 0.4rem; }
-.contact-form label { margin-top: 0.3rem; color: #e0e3e9; font-size: 0.88rem; font-weight: 550; }
+.contact-form label { margin-top: 0.3rem; color: #e0e3e9; font-size: 0.88rem; font-weight: 500; }
 .contact-form input, .contact-form textarea { width: 100%; min-width: 0; border: 1px solid #424955; border-radius: 0.5rem; background: #111419; color: var(--ink); font-size: 0.96rem; }
 .contact-form input { min-height: 2.8rem; padding: 0.6rem 0.7rem; }
 .contact-form textarea { min-height: 7.5rem; resize: vertical; padding: 0.65rem 0.7rem; line-height: 1.5; }
