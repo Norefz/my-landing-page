@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import { ImPacman } from 'react-icons/im';
 import {
   ArrowDownToLine,
@@ -28,7 +29,7 @@ const technologyByName = Object.fromEntries(
   technologies.map(({ name, Icon, color }) => [name, { Icon, color }]),
 );
 
-function Dialog({ open, titleId, onClose, initialFocusRef, className = '', children }) {
+function Dialog({ open, titleId, onClose, initialFocusRef, className = '', preventLenis = false, children }) {
   const dialogRef = useRef(null);
   const returnFocusRef = useRef(null);
 
@@ -60,6 +61,7 @@ function Dialog({ open, titleId, onClose, initialFocusRef, className = '', child
     <dialog
       ref={dialogRef}
       className={`modal ${className}`}
+      data-lenis-prevent={preventLenis ? '' : undefined}
       aria-labelledby={titleId}
       onCancel={handleCancel}
       onClick={handleBackdropClick}
@@ -479,7 +481,7 @@ function ContactDialog({ open, onClose }) {
   }
 
   return (
-    <Dialog open={open} titleId="contact-dialog-title" onClose={onClose} initialFocusRef={closeRef} className="contact-modal">
+    <Dialog open={open} titleId="contact-dialog-title" onClose={onClose} initialFocusRef={closeRef} className="contact-modal" preventLenis>
       <div className="modal-header">
         <div>
           <h2 id="contact-dialog-title">Send a message</h2>
@@ -536,7 +538,7 @@ function CvDialog({ open, onClose }) {
           </a>
         </div>
       </div>
-      <div className="cv-preview">
+      <div className="cv-preview" data-lenis-prevent>
         <img
           src={profile.cvImagePath}
           alt="One-page CV preview for Erlangga Bintang Pratama"
@@ -556,6 +558,18 @@ export default function App() {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const navRef = useRef(null);
   const visibleProjects = showAllProjects ? projects : projects.slice(0, 4);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      autoRaf: true,
+      anchors: true,
+      lerp: 0.12,
+      smoothWheel: true,
+      syncTouch: false,
+    });
+
+    return () => lenis.destroy();
+  }, []);
 
   function moveNavIndicator(target) {
     const nav = navRef.current;

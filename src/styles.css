@@ -3,6 +3,7 @@
 @import "@fontsource/jetbrains-mono/latin-500.css";
 @import "@fontsource/jetbrains-mono/latin-600.css";
 @import "@fontsource/jetbrains-mono/latin-700.css";
+@import "lenis/dist/lenis.css";
 @import "tailwindcss";
 
 @theme {
@@ -29,7 +30,6 @@
   font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
-  scroll-behavior: smooth;
   --page-width: 1120px;
   --page-gutter: 28px;
   --accent: #79adff;
@@ -130,14 +130,19 @@ h1 { max-width: 18ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .career-entry-description { margin: 0.3rem 0 0; color: #c1c9d8; font-size: 1rem; font-weight: 300; line-height: 1.65; }
 
 .tech-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
-.tech-item { display: flex; min-width: 0; min-height: 5.4rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.48rem; border-radius: 0.62rem; background: var(--panel-raised); color: #e0e3e9; font-size: 0.9rem; line-height: 1.25; text-align: center; transition: background-color 140ms ease, color 140ms ease; }
-.tech-item:hover { background: #2a3441; color: #fff; }
-.tech-icon { width: 1.75rem; height: 1.75rem; }
+.tech-item { display: flex; min-width: 0; min-height: 5.4rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.48rem; border-radius: 0.62rem; background: var(--panel-raised); color: #e0e3e9; font-size: 0.9rem; line-height: 1.25; text-align: center; transition: transform 170ms cubic-bezier(0.2, 0, 0, 1), background-color 170ms ease, color 170ms ease; }
+.tech-item:hover { transform: translateY(-2px); background: #2a3441; color: #fff; }
+.tech-icon { width: 1.75rem; height: 1.75rem; transition: transform 170ms cubic-bezier(0.2, 0, 0, 1); }
+.tech-item:hover .tech-icon { transform: translateY(-1px) scale(1.06); }
 
 .section-intro { margin: -0.1rem 0 0.9rem; color: #c1c9d8; font-size: 0.94rem; font-weight: 300; line-height: 1.65; }
 .projects-section .section-body { padding-bottom: 0.7rem; }
 .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0.9rem; }
-.project-window { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border-radius: 0.8rem; background: #20252d; }
+.project-window { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #303742; border-radius: 0.8rem; background: #20252d; transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, box-shadow 180ms ease; }
+.project-window:focus-within { border-color: #79adff; }
+@media (hover: hover) and (pointer: fine) {
+  .project-window:hover { transform: translateY(-3px); border-color: #79adff; box-shadow: 0 10px 24px rgb(0 0 0 / 16%); }
+}
 .project-windowbar { min-height: 40px; background: #2b323d; }
 .project-window-title { display: inline-flex; min-width: 0; align-items: center; gap: 0.62rem; }
 .project-window-title code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -306,4 +311,5 @@ h1 { max-width: 18ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  .tech-item:hover, .tech-item:hover .tech-icon { transform: none; }
 }
