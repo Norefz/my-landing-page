@@ -394,6 +394,67 @@ function RecentCommits({ commits, status }) {
   );
 }
 
+function CountUpNumber({ value }) {
+  const target = Number.isFinite(Number(value)) ? Math.max(0, Math.floor(Number(value))) : 0;
+  const [count, setCount] = useState(0);
+  const numberRef = useRef(null);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) {
+      setCount(target);
+      return undefined;
+    }
+
+    const duration = 2200;
+    let frameId;
+    let startTime;
+    let started = false;
+    let observer;
+    const animate = (time) => {
+      startTime ??= time;
+      const progress = Math.min((time - startTime) / duration, 1);
+      const easedProgress = 1 - (1 - progress) ** 3;
+      setCount(Math.round(target * easedProgress));
+      if (progress < 1) frameId = requestAnimationFrame(animate);
+    };
+    const startAnimation = () => {
+      if (started) return;
+      started = true;
+      frameId = requestAnimationFrame(animate);
+    };
+    const handleMotionPreference = () => {
+      if (reducedMotion.matches) {
+        observer?.disconnect();
+        cancelAnimationFrame(frameId);
+        started = true;
+        setCount(target);
+      }
+    };
+
+    reducedMotion.addEventListener('change', handleMotionPreference);
+    if ('IntersectionObserver' in window && numberRef.current) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          startAnimation();
+        }
+      }, { threshold: 0.5, rootMargin: '0px 0px -12% 0px' });
+      observer.observe(numberRef.current);
+    } else {
+      startAnimation();
+    }
+
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(frameId);
+      reducedMotion.removeEventListener('change', handleMotionPreference);
+    };
+  }, [target]);
+
+  return <span ref={numberRef} className="commit-number">{count.toLocaleString('en-US')}</span>;
+}
+
 function GithubActivity() {
   const [activity, setActivity] = useState({ state: 'loading', data: null, code: '' });
 
@@ -429,7 +490,7 @@ function GithubActivity() {
       {activity.state === 'ready' && (
         <>
           <p className="commit-total">
-            <span className="commit-number">{activity.data.total}</span>
+            <CountUpNumber value={activity.data.total} />
             <span>contributions in the last year</span>
           </p>
           <ContributionCalendar calendar={activity.data} />
