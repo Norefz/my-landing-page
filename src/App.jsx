@@ -334,11 +334,6 @@ function ContributionCalendar({ calendar }) {
           </div>
         </div>
       </div>
-      <div className="contribution-legend" aria-hidden="true">
-        <span>Less</span>
-        {['none', 'low', 'medium', 'high', 'highest'].map((level) => <span className={`contribution-day contribution-day--${level}`} key={level} />)}
-        <span>More</span>
-      </div>
     </div>
   );
 }
