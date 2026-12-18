@@ -1,6 +1,6 @@
 import { sendJson } from '../lib/server/http.js';
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 60 * 1000;
 const API_URL = 'https://api.github.com/graphql';
 const GITHUB_LOGIN = 'Norefz';
 const cache = new Map();
@@ -141,7 +141,9 @@ export default async function githubActivity(req, res) {
   }
   const key = `contributions:${GITHUB_LOGIN.toLowerCase()}`;
   const cached = cache.get(key);
-  const cacheHeaders = { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=300' };
+  // Keep caching inside the function only. Vercel's stale-while-revalidate cache
+  // can otherwise keep an older recent-commits list after GitHub has indexed new commits.
+  const cacheHeaders = { 'Cache-Control': 'no-store' };
   if (cached?.data && cached.expiresAt > now) {
     return sendJson(res, 200, cached.data, { ...cacheHeaders, 'X-Activity-Cache': 'HIT' });
   }
