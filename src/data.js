@@ -61,7 +61,7 @@ export const projects = [
     name: 'Ritely POS',
     windowLabel: 'ritely-pos',
     description:
-      'A retail point-of-sale app for recording sales, managing cashier shifts, and reconciling inventory records with physical stock.',
+      'A retail point-of-sale app for recording sales, managing cashier shifts, and reconciling inventory records with physical stock. Cashier payments run through Midtrans Snap.',
     stack: ['Python', 'Flask', 'MongoDB', 'JavaScript', 'Webix'],
     repository: 'https://github.com/Norefz/ritely-pos',
     liveUrl: 'https://ritely-pos.vercel.app',
@@ -72,7 +72,7 @@ export const projects = [
     name: 'Planet Fitness',
     windowLabel: 'planet-fitness',
     description:
-      'A fitness app for managing member subscriptions and booking sessions with mentors.',
+      'A fitness app for managing member subscriptions and booking sessions with mentors. Successful Midtrans payments automatically update subscription status through a webhook.',
     stack: ['PHP', 'Laravel', 'Blade'],
     repository: 'https://github.com/Norefz/planet-fitness',
     liveUrl: '',

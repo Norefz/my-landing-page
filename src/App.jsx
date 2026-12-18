@@ -169,7 +169,6 @@ function HeroTerminal() {
     <aside className="hero-terminal" aria-label="Erlan’s profile summary">
       <div className="terminal-windowbar">
         <code>~/portfolio/overview</code>
-        <WindowControls />
       </div>
       <pre className="terminal-output"><code><span className="prompt">$</span> whoami{'\n'}<strong>Erlangga Bintang Pratama</strong>{'\n\n'}<span className="prompt">$</span> role{'\n'}Software Engineer{'\n\n'}<span className="prompt">$</span> location{'\n'}Salatiga, Indonesia</code></pre>
     </aside>
@@ -315,6 +314,7 @@ function CareerSection() {
   const [activeTab, setActiveTab] = useState('experience');
   const tabRefs = useRef({});
   const tabs = ['experience', 'education'];
+  const experienceCount = experience ? 1 : 0;
 
   function handleTabKeyDown(event) {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
@@ -339,8 +339,10 @@ function CareerSection() {
           aria-controls="experience-panel"
           tabIndex={activeTab === 'experience' ? 0 : -1}
           onClick={() => setActiveTab('experience')}
+          aria-label={`Experience, ${experienceCount} ${experienceCount === 1 ? 'entry' : 'entries'}`}
         >
           Experience
+          <span className="career-tab-count" aria-hidden="true">{experienceCount}</span>
         </button>
         <button
           ref={(element) => { tabRefs.current.education = element; }}
@@ -352,8 +354,10 @@ function CareerSection() {
           aria-controls="education-panel"
           tabIndex={activeTab === 'education' ? 0 : -1}
           onClick={() => setActiveTab('education')}
+          aria-label={`Education, ${education.length} ${education.length === 1 ? 'entry' : 'entries'}`}
         >
           Education
+          <span className="career-tab-count" aria-hidden="true">{education.length}</span>
         </button>
       </div>
 
@@ -772,19 +776,21 @@ export default function App() {
               <button type="button" className="button button-primary cv-open" onClick={() => setCvOpen(true)}>
                 <FileText size={16} aria-hidden="true" /> View CV
               </button>
-              {profile.links.map((link) => {
-                const Icon = iconForProfileLink[link.kind];
-                return (
-                  <a
-                    className="profile-link"
-                    key={link.kind}
-                    href={link.href}
-                    {...(link.kind !== 'email' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  >
-                    <Icon size={16} aria-hidden="true" /> {link.label}
-                  </a>
-                );
-              })}
+              <div className="profile-secondary-links">
+                {profile.links.map((link) => {
+                  const Icon = iconForProfileLink[link.kind];
+                  return (
+                    <a
+                      className="profile-link"
+                      key={link.kind}
+                      href={link.href}
+                      {...(link.kind !== 'email' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      <Icon size={16} aria-hidden="true" /> {link.label}
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
           <HeroTerminal />
