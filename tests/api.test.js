@@ -35,6 +35,14 @@ function makeCalendar(totalContributions, contributionCount = 1) {
   };
 }
 
+function makeCollection(calendar) {
+  return {
+    startedAt: '2025-12-13T17:00:00Z',
+    endedAt: '2026-12-19T16:59:59Z',
+    contributionCalendar: calendar,
+  };
+}
+
 test('GitHub activity returns the full account contribution calendar and caches it', async (context) => {
   clearGithubActivityCache();
   setGithubToken(context);
@@ -48,11 +56,10 @@ test('GitHub activity returns the full account contribution calendar and caches 
       const payload = JSON.parse(options.body);
       assert.match(payload.query, /contributionCalendar/);
       assert.doesNotMatch(payload.query, /search\(/);
+      assert.doesNotMatch(payload.query, /\$from|\$to/);
       assert.equal(payload.variables.login, 'Norefz');
-      assert.ok(payload.variables.from);
-      assert.ok(payload.variables.to);
       return new Response(JSON.stringify({
-        data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(42, 3) } } },
+        data: { user: { contributionsCollection: makeCollection(makeCalendar(42, 3)) } },
       }), { status: 200 });
     }
     if (url.includes('/search/commits?')) {
@@ -71,7 +78,7 @@ test('GitHub activity returns the full account contribution calendar and caches 
       return new Response(JSON.stringify({ stats: { additions: 25, deletions: 4 } }), { status: 200 });
     }
     return new Response(JSON.stringify({
-      data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(42, 3) } } },
+      data: { user: { contributionsCollection: makeCollection(makeCalendar(42, 3)) } },
     }), { status: 200 });
   };
 
@@ -79,6 +86,8 @@ test('GitHub activity returns the full account contribution calendar and caches 
   await githubActivity({ method: 'GET' }, res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.total, 42);
+  assert.equal(res.body.from, '2025-12-13T17:00:00Z');
+  assert.equal(res.body.to, '2026-12-19T16:59:59Z');
   assert.equal(res.body.weeks[0].contributionDays[0].contributionCount, 3);
   assert.equal(res.body.recentCommits[0].repository, 'site');
   assert.equal(res.body.recentCommits[0].additions, 25);
@@ -126,7 +135,7 @@ test('successful GitHub API responses with no contributions report zero', async 
   globalThis.fetch = async (url) => {
     if (url === 'https://api.github.com/graphql') {
       return new Response(JSON.stringify({
-        data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(0, 0) } } },
+        data: { user: { contributionsCollection: makeCollection(makeCalendar(0, 0)) } },
       }), { status: 200 });
     }
     return new Response(JSON.stringify({ items: [] }), { status: 200 });
@@ -150,7 +159,7 @@ test('recent commit API failure does not discard a valid contribution calendar',
   globalThis.fetch = async (url) => {
     if (url === 'https://api.github.com/graphql') {
       return new Response(JSON.stringify({
-        data: { user: { contributionsCollection: { contributionCalendar: makeCalendar(5, 1) } } },
+        data: { user: { contributionsCollection: makeCollection(makeCalendar(5, 1)) } },
       }), { status: 200 });
     }
     return new Response('Unavailable', { status: 503 });

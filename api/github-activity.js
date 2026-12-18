@@ -1,14 +1,16 @@
 import { sendJson } from '../lib/server/http.js';
 
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_TTL_MS = 5 * 60 * 1000;
 const API_URL = 'https://api.github.com/graphql';
 const GITHUB_LOGIN = 'Norefz';
 const cache = new Map();
 
 const CONTRIBUTION_QUERY = `
-  query PortfolioContributions($login: String!, $from: DateTime!, $to: DateTime!) {
+  query PortfolioContributions($login: String!) {
     user(login: $login) {
-      contributionsCollection(from: $from, to: $to) {
+      contributionsCollection {
+        startedAt
+        endedAt
         contributionCalendar {
           totalContributions
           months { firstDay name totalWeeks year }
@@ -61,8 +63,6 @@ async function getRecentCommits(token) {
 }
 
 async function getActivity(token) {
-  const to = new Date();
-  const from = new Date(to.getTime() - 365 * 24 * 60 * 60 * 1000);
   const response = await fetch(API_URL, {
     method: 'POST',
     headers: {
@@ -73,7 +73,7 @@ async function getActivity(token) {
     },
     body: JSON.stringify({
       query: CONTRIBUTION_QUERY,
-      variables: { login: GITHUB_LOGIN, from: from.toISOString(), to: to.toISOString() },
+      variables: { login: GITHUB_LOGIN },
     }),
     signal: AbortSignal.timeout(9000),
   });
@@ -85,8 +85,9 @@ async function getActivity(token) {
     throw new Error(`GitHub GraphQL returned ${result.errors.length} error(s)`);
   }
 
-  const calendar = result.data?.user?.contributionsCollection?.contributionCalendar;
-  if (!calendar || !Array.isArray(calendar.weeks) || !Array.isArray(calendar.months)) {
+  const collection = result.data?.user?.contributionsCollection;
+  const calendar = collection?.contributionCalendar;
+  if (!collection?.startedAt || !collection?.endedAt || !calendar || !Array.isArray(calendar.weeks) || !Array.isArray(calendar.months)) {
     throw new Error('GitHub contribution calendar was missing from the response');
   }
   let recentCommits = [];
@@ -101,8 +102,8 @@ async function getActivity(token) {
   return {
     status: 'ok',
     total: calendar.totalContributions,
-    from: from.toISOString(),
-    to: to.toISOString(),
+    from: collection.startedAt,
+    to: collection.endedAt,
     months: calendar.months,
     weeks: calendar.weeks.map((week) => ({
       contributionDays: week.contributionDays.map(({ date, contributionCount, contributionLevel }) => ({
@@ -140,7 +141,7 @@ export default async function githubActivity(req, res) {
   }
   const key = `contributions:${GITHUB_LOGIN.toLowerCase()}`;
   const cached = cache.get(key);
-  const cacheHeaders = { 'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=3600' };
+  const cacheHeaders = { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=300' };
   if (cached?.data && cached.expiresAt > now) {
     return sendJson(res, 200, cached.data, { ...cacheHeaders, 'X-Activity-Cache': 'HIT' });
   }
