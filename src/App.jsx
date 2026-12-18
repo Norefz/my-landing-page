@@ -766,15 +766,34 @@ export default function App() {
   const isProjectsArchive = new URLSearchParams(window.location.search).get('page') === 'projects';
 
   useEffect(() => {
-    const lenis = new Lenis({
-      autoRaf: true,
-      anchors: true,
-      lerp: 0.12,
-      smoothWheel: true,
-      syncTouch: false,
-    });
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let lenis;
 
-    return () => lenis.destroy();
+    function syncScrollMotion() {
+      if (motionPreference.matches) {
+        lenis?.destroy();
+        lenis = undefined;
+        return;
+      }
+
+      if (!lenis) {
+        lenis = new Lenis({
+          autoRaf: true,
+          anchors: true,
+          lerp: 0.12,
+          smoothWheel: true,
+          syncTouch: false,
+        });
+      }
+    }
+
+    syncScrollMotion();
+    motionPreference.addEventListener('change', syncScrollMotion);
+
+    return () => {
+      motionPreference.removeEventListener('change', syncScrollMotion);
+      lenis?.destroy();
+    };
   }, []);
 
   if (isProjectsArchive) return <ProjectsArchivePage />;
