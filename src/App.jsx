@@ -14,6 +14,7 @@ import {
   Globe2,
   Github,
   GitCommitHorizontal,
+  ImageOff,
   Linkedin,
   Mail,
   X,
@@ -257,6 +258,11 @@ function ArchiveProjectCard({ project }) {
           <span className="archive-project-mark"><Code2 size={21} aria-hidden="true" /></span>
           <h3>{project.name}</h3>
         </div>
+        {project.imageAlt && !project.image && (
+          <p className="archive-project-image-status">
+            <ImageOff size={14} aria-hidden="true" /> Screenshot not available yet
+          </p>
+        )}
         <p className="project-description">{project.description}</p>
         <ul className="project-stack" aria-label={`${project.name} technologies and tools`}>
           {project.stack.map((technology) => {
@@ -271,6 +277,17 @@ function ArchiveProjectCard({ project }) {
           })}
         </ul>
         <div className="project-actions">
+          {project.liveUrl && (
+            <a
+              className="project-action"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.name} website`}
+            >
+              <Globe2 size={14} aria-hidden="true" /> Website
+            </a>
+          )}
           <a
             className="project-action"
             href={project.repository}
