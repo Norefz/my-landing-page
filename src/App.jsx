@@ -80,8 +80,36 @@ function Dialog({ open, titleId, onClose, initialFocusRef, className = '', preve
 }
 
 function Section({ id, title, children, className = '', action = null }) {
+  const sectionRef = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!section || reducedMotion.matches || !('IntersectionObserver' in window)) {
+      setRevealed(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id={id} className={`section ${className}`} aria-labelledby={`${id}-title`}>
+    <section
+      ref={sectionRef}
+      id={id}
+      className={`section ${className}`}
+      aria-labelledby={`${id}-title`}
+      data-revealed={revealed ? 'true' : 'false'}
+    >
       <div className="section-windowbar" aria-hidden="true">
         <div className="section-terminal-location">
           <PacmanMark />
@@ -763,7 +791,19 @@ function CvDialog({ open, onClose }) {
 export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(false);
   const isProjectsArchive = new URLSearchParams(window.location.search).get('page') === 'projects';
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) {
+      setHeroVisible(true);
+      return undefined;
+    }
+
+    const frame = requestAnimationFrame(() => setHeroVisible(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -803,7 +843,12 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to main content</a>
       <PortfolioNavigation />
       <main id="main" className="page-shell">
-        <section id="profile" className="profile-section" aria-labelledby="profile-name">
+        <section
+          id="profile"
+          className="profile-section"
+          aria-labelledby="profile-name"
+          data-hero-visible={heroVisible ? 'true' : 'false'}
+        >
           <div className="profile-content">
             <h1 id="profile-name">{profile.name}</h1>
             <p className="profile-role">{profile.title} <span aria-hidden="true">·</span> {profile.location}</p>
