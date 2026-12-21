@@ -286,11 +286,21 @@ function ArchiveProjectCard({ project }) {
           <span className="archive-project-mark"><Code2 size={21} aria-hidden="true" /></span>
           <h3>{project.name}</h3>
         </div>
-        {project.imageAlt && !project.image && (
+        {project.image ? (
+          <div className="archive-project-visual">
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              width="1600"
+              height="695"
+              loading="lazy"
+            />
+          </div>
+        ) : project.imageAlt ? (
           <p className="archive-project-image-status">
             <ImageOff size={14} aria-hidden="true" /> Screenshot not available yet
           </p>
-        )}
+        ) : null}
         <p className="project-description">{project.description}</p>
         <ul className="project-stack" aria-label={`${project.name} technologies and tools`}>
           {project.stack.map((technology) => {

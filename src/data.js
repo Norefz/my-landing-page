@@ -75,9 +75,9 @@ export const projects = [
       'A fitness app for managing member subscriptions and booking sessions with mentors. Successful Midtrans payments automatically update subscription status through a webhook.',
     stack: ['PHP', 'Laravel', 'Blade'],
     repository: 'https://github.com/Norefz/planet-fitness',
-    liveUrl: '',
-    image: '',
-    imageAlt: 'Planet Fitness payment or session booking screen',
+    liveUrl: 'https://planetfitness.my.id',
+    image: '/images/planet-fitness.webp',
+    imageAlt: 'Planet Fitness fitness coaching platform homepage with mentor booking information',
   },
 ];
 
