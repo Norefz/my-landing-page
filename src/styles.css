@@ -181,7 +181,7 @@ h1 { max-width: 18ch; margin-bottom: 0.28rem; font-size: clamp(2.25rem, 4.1vw, 3
 .archive-shell { max-width: 980px; }
 .archive-topbar { margin-bottom: 0.9rem; }
 .archive-section .section-body { padding-bottom: 1.2rem; }
-.archive-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0.85rem; }
+.archive-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.85rem; }
 .archive-project-card { min-height: 14rem; }
 .archive-project-content { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 1rem; }
 .archive-project-heading { display: flex; min-width: 0; align-items: center; gap: 0.72rem; }

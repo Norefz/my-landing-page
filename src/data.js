@@ -89,7 +89,7 @@ export const projects = [
     name: 'GramCourse',
     windowLabel: 'gramm-course',
     description:
-      'A digital learning platform with a searchable course catalog, video lessons, student enrollment, and dashboards for students, teachers, and admins.',
+      'A digital learning platform built with Laravel Rust, featuring a searchable course catalog, video lessons, student enrollment, and dashboards for students, teachers, and admins.',
     stack: ['Rust', 'React', 'Inertia', 'Tailwind CSS', 'MySQL'],
     repository: 'https://github.com/Norefz/gramm_course',
     liveUrl: 'https://grammcourse.my.id/',
