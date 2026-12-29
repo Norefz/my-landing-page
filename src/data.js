@@ -2,6 +2,7 @@ import {
   SiFlask,
   SiGit,
   SiGithub,
+  SiInertia,
   SiJavascript,
   SiLaravel,
   SiLinux,
@@ -11,6 +12,8 @@ import {
   SiPython,
   SiRailway,
   SiReact,
+  SiRust,
+  SiTailwindcss,
   SiVercel,
 } from 'react-icons/si';
 
@@ -49,6 +52,9 @@ export const technologies = [
   { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
   { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E' },
   { name: 'React', Icon: SiReact, color: '#61DAFB' },
+  { name: 'Inertia', Icon: SiInertia, color: '#9553E9' },
+  { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#06B6D4' },
+  { name: 'Rust', Icon: SiRust, color: '#F74C00' },
   { name: 'Git', Icon: SiGit, color: '#F05032' },
   { name: 'GitHub', Icon: SiGithub, color: '#F0F6FC' },
   { name: 'Linux', Icon: SiLinux, color: '#FCC624' },
@@ -78,6 +84,17 @@ export const projects = [
     liveUrl: 'https://planetfitness.my.id',
     image: '/images/planet-fitness.webp',
     imageAlt: 'Planet Fitness fitness coaching platform homepage with mentor booking information',
+  },
+  {
+    name: 'GramCourse',
+    windowLabel: 'gramm-course',
+    description:
+      'A digital learning platform with a searchable course catalog, video lessons, student enrollment, and dashboards for students, teachers, and admins.',
+    stack: ['Rust', 'React', 'Inertia', 'Tailwind CSS', 'MySQL'],
+    repository: 'https://github.com/Norefz/gramm_course',
+    liveUrl: 'https://grammcourse.my.id/',
+    image: '',
+    imageAlt: 'GramCourse digital learning platform',
   },
 ];
 
