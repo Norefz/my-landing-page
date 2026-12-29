@@ -93,8 +93,8 @@ export const projects = [
     stack: ['Rust', 'React', 'Inertia', 'Tailwind CSS', 'MySQL'],
     repository: 'https://github.com/Norefz/gramm_course',
     liveUrl: 'https://grammcourse.my.id/',
-    image: '',
-    imageAlt: 'GramCourse digital learning platform',
+    image: '/images/gram-course.webp',
+    imageAlt: 'GramCourse homepage showing its course catalog and featured HTML, React, and SQL lessons',
   },
 ];
 
